@@ -1,0 +1,275 @@
+/* =========================================================
+   Configurador de setup: dibuja el escritorio a escala (1 unidad SVG = 1 cm)
+   y genera la lista de compra según presupuesto, hueco y perfil.
+   Los enlaces de Amazon son provisionales: sustituye href="#"
+   por tu enlace de afiliado cuando elijas cada producto.
+   ========================================================= */
+
+(() => {
+  const form = document.getElementById('configForm');
+  const space = document.getElementById('space');
+  const spaceOut = document.getElementById('spaceOut');
+  const coding = document.getElementById('coding');
+  const svg = document.getElementById('planSvg');
+  const caption = document.getElementById('planCaption');
+  const list = document.getElementById('shoppingList');
+  const totalEl = document.getElementById('total');
+
+  const VB_W = 180;          // ancho del viewBox (cm)
+  const WALL_Y = 24;         // posición de la pared
+
+  // ---------- Datos ----------
+  function deskFor(width, budget) {
+    if (width < 80) {
+      return { w: 70, d: 40, name: 'Mesa plegable de pared KDR 70 × 40 cm',
+        detail: 'Se pliega contra la pared cuando no estudias.', price: [55, 55], url: 'https://link.amazon/B0bKIr7iS' };
+    }
+    if (width < 100) {
+      return { w: 80, d: 50, name: 'Escritorio Devoko 80 × 50 cm',
+        detail: 'Cabe portátil y un monitor detrás.', price: [42, 42], url: 'https://link.amazon/B02KE6xj6' };
+    }
+    if (width < 120) {
+      return { w: 100, d: 50, name: 'Escritorio Devoko 100 × 50 cm',
+        detail: 'Portátil, apuntes y libro abiertos a la vez.', price: [35, 35], url: 'https://link.amazon/B0jgNZJnA' };
+    }
+    if (budget === 800) {
+      return { w: 120, d: 60, name: 'Escritorio elevable eléctrico Devoko',
+        detail: 'Sube de 73 a 118 cm: puedes estudiar de pie.', price: [90, 90], url: 'https://link.amazon/B05JeTGP2' };
+    }
+    return { w: 120, d: 60, name: 'Escritorio tectake 120 × 60 cm',
+      detail: 'Sitio para monitor, portátil y libros.', price: [47, 47], url: 'https://link.amazon/B0a2EuQyl' };
+  }
+
+  const kits = {
+    300: {
+      chair: { name: 'Silla SONGMICS OBN22BK', detail: 'Malla, altura regulable e inclinación.', price: [50, 60], url: 'https://link.amazon/B0fGTiLyT' },
+      lamp: { name: 'Flexo LED regulable', detail: 'Luz neutra y brazo flexible.', price: [20, 30] },
+      screen: { type: 'stand', name: 'Soporte elevador para portátil', detail: 'Sube la pantalla a la altura de los ojos.', price: [20, 30] },
+      input: { name: 'Teclado y ratón inalámbricos', detail: 'Distribución española con ñ.', price: [25, 35] },
+      inputCoding: { name: 'Teclado mecánico económico con ñ', detail: 'Formato compacto: deja más mesa libre.', price: [35, 45] },
+      extra: { name: 'Regleta con USB', detail: 'Un solo enchufe para todo.', price: [12, 18] }
+    },
+    500: {
+      chair: { name: 'Silla SONGMICS OBN041L01', detail: 'Lumbar adaptable y reposacabezas.', price: [70, 80], url: 'https://link.amazon/B04xLw9SY' },
+      lamp: { name: 'Flexo LED con regulación de color', detail: 'Temperatura de luz ajustable y carga USB.', price: [30, 45] },
+      screen: { type: 'monitor', size: 54, name: 'Monitor 24" Full HD IPS', detail: 'El tamaño justo para una mesa pequeña.', price: [100, 130] },
+      input: { name: 'Teclado y ratón inalámbricos', detail: 'Distribución española con ñ.', price: [30, 45] },
+      inputCoding: { name: 'Teclado mecánico TKL con ñ + ratón', detail: 'Sin teclado numérico: más sitio para el ratón.', price: [55, 75] },
+      extra: { name: 'Organizador de cables bajo la mesa', detail: 'Bandeja que esconde regleta y cables.', price: [12, 18] }
+    },
+    800: {
+      chair: { name: 'Silla Hbada P5', detail: 'Lumbar, brazos y reposacabezas regulables, con reposapiés.', price: [150, 165], url: 'https://link.amazon/A07vO8tir' },
+      lamp: { name: 'Lámpara de barra para monitor', detail: 'Ilumina la mesa sin ocupar sitio.', price: [45, 60] },
+      screen: { type: 'monitor', size: 61, name: 'Monitor 27" QHD IPS', detail: 'Dos documentos lado a lado sin forzar la vista.', price: [160, 200] },
+      input: { name: 'Teclado y ratón inalámbricos de gama media', detail: 'Silenciosos, con ñ y batería recargable.', price: [60, 90] },
+      inputCoding: { name: 'Teclado mecánico 75 % con ñ + ratón ergonómico', detail: 'Programable y cómodo para muchas horas.', price: [80, 110] },
+      extra: { name: 'Brazo para monitor', detail: 'Libera el fondo de la mesa.', price: [30, 45] }
+    }
+  };
+
+  // ---------- Utilidades ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs = {}, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  const mid = ([a, b]) => (a + b) / 2;
+  const euros = (n) => Math.round(n / 5) * 5;
+
+  // ---------- Dibujo del plano ----------
+  function defs() {
+    const d = el('defs');
+    // Veta de la madera
+    const wood = el('linearGradient', { id: 'wood', x1: 0, y1: 0, x2: 1, y2: 0.25 });
+    [['0', '#DDBA92'], ['0.35', '#D3AC80'], ['0.6', '#DBB68C'], ['1', '#CFA676']]
+      .forEach(([o, c]) => wood.append(el('stop', { offset: o, 'stop-color': c })));
+    // Luz del flexo
+    const glow = el('radialGradient', { id: 'glow' });
+    glow.append(
+      el('stop', { offset: '0', 'stop-color': '#FFD27A', 'stop-opacity': '0.95' }),
+      el('stop', { offset: '0.45', 'stop-color': '#FFC45E', 'stop-opacity': '0.45' }),
+      el('stop', { offset: '1', 'stop-color': '#FFB547', 'stop-opacity': '0' })
+    );
+    // Sombra suave
+    const sh = el('filter', { id: 'soft', x: '-20%', y: '-20%', width: '140%', height: '160%' });
+    sh.append(el('feDropShadow', { dx: 0, dy: 1.2, stdDeviation: 1.2, 'flood-color': '#1C2230', 'flood-opacity': 0.22 }));
+    d.append(wood, glow, sh);
+    return d;
+  }
+
+  function tag(x, y, text, anchor = 'middle') {
+    const w = text.length * 2.35 + 5;
+    const x0 = anchor === 'middle' ? x - w / 2 : x;
+    const g = el('g', { class: 'p-tag' });
+    g.append(
+      el('rect', { x: x0, y: y - 4.2, width: w, height: 6.4, rx: 3.2 }),
+      el('text', { x: x0 + w / 2, y: y + 0.3, 'text-anchor': 'middle' }, text)
+    );
+    return g;
+  }
+
+  function keyboard(x, y, w, h) {
+    const g = el('g', { filter: 'url(#soft)' });
+    g.append(el('rect', { x, y, width: w, height: h, rx: 1.4, class: 'p-device-light' }));
+    const cols = Math.round(w / 2.6), rows = 4;
+    const kw = (w - 2) / cols, kh = (h - 2) / rows;
+    for (let r = 0; r < rows; r++)
+      for (let c = 0; c < cols; c++)
+        g.append(el('rect', { x: x + 1 + c * kw + 0.25, y: y + 1 + r * kh + 0.25, width: kw - 0.5, height: kh - 0.5, rx: 0.3, class: 'p-key' }));
+    return g;
+  }
+
+  function drawPlan(gap, desk, kit, isCoding) {
+    svg.replaceChildren(defs());
+    const gx = (VB_W - gap) / 2;
+    const dx = (VB_W - desk.w) / 2;
+    const dy = WALL_Y;
+    const cx = VB_W / 2;
+
+    // Hueco disponible
+    const gapH = desk.d + 52;
+    svg.append(
+      el('rect', { x: gx, y: dy, width: gap, height: gapH, class: 'p-gap' }),
+      el('line', { x1: gx, y1: dy, x2: gx, y2: dy + gapH, class: 'p-gap-edge' }),
+      el('line', { x1: gx + gap, y1: dy, x2: gx + gap, y2: dy + gapH, class: 'p-gap-edge' }),
+      el('line', { x1: gx, y1: 14, x2: gx + gap, y2: 14, class: 'p-dim' }),
+      el('line', { x1: gx, y1: 11.5, x2: gx, y2: 16.5, class: 'p-dim' }),
+      el('line', { x1: gx + gap, y1: 11.5, x2: gx + gap, y2: 16.5, class: 'p-dim' }),
+      tag(cx, 14, `${gap} cm de hueco`)
+    );
+
+    // Pared
+    svg.append(el('rect', { x: 0, y: dy - 3, width: VB_W, height: 3, rx: 1.5, class: 'p-wall' }));
+
+    // Mesa
+    svg.append(el('rect', { x: dx, y: dy, width: desk.w, height: desk.d, rx: 1.5, class: 'p-desk', filter: 'url(#soft)' }));
+
+    // Luz del flexo (recortada a la mesa)
+    const clip = el('clipPath', { id: 'deskClip' });
+    clip.append(el('rect', { x: dx, y: dy, width: desk.w, height: desk.d, rx: 1.5 }));
+    svg.querySelector('defs').append(clip);
+    const isBar = kit === kits[800];
+    const lx = isBar ? cx : dx + 13;
+    const ly = isBar ? dy + 12 : dy + 13;
+    svg.append(el('ellipse', { cx: lx, cy: ly + 6, rx: isBar ? 42 : 30, ry: isBar ? 22 : 24, fill: 'url(#glow)', 'clip-path': 'url(#deskClip)' }));
+
+    // Pantalla
+    if (kit.screen.type === 'monitor') {
+      const mw = kit.screen.size;
+      const g = el('g', { filter: 'url(#soft)' });
+      g.append(
+        el('rect', { x: cx - 8, y: dy + 4, width: 16, height: 8, rx: 2, class: 'p-device' }),
+        el('rect', { x: cx - mw / 2, y: dy + 2.5, width: mw, height: 3, rx: 1.2, class: 'p-device' })
+      );
+      svg.append(g);
+    } else {
+      const g = el('g', { filter: 'url(#soft)' });
+      g.append(
+        el('rect', { x: cx - 13, y: dy + 3, width: 26, height: 6, rx: 1, class: 'p-device-light' }),
+        el('rect', { x: cx - 16, y: dy + 7, width: 32, height: 21, rx: 1.6, class: 'p-device-light' }),
+        el('rect', { x: cx - 16, y: dy + 7, width: 32, height: 2, rx: 1, class: 'p-device' }),
+        el('rect', { x: cx - 6, y: dy + 22, width: 12, height: 4.5, rx: 0.8, class: 'p-key' })
+      );
+      svg.append(g);
+    }
+
+    // Flexo
+    if (isBar) {
+      svg.append(el('rect', { x: cx - 22, y: dy + 0.6, width: 44, height: 1.8, rx: 0.9, class: 'p-lamp-head' }));
+    } else {
+      const g = el('g', { filter: 'url(#soft)' });
+      g.append(
+        el('circle', { cx: dx + 6, cy: dy + 6, r: 4.2, class: 'p-lamp' }),
+        el('line', { x1: dx + 6, y1: dy + 6, x2: lx, y2: ly, class: 'p-arm' }),
+        el('circle', { cx: lx, cy: ly, r: 3, class: 'p-lamp-head' })
+      );
+      svg.append(g);
+    }
+
+    // Teclado y ratón
+    const kw = isCoding ? 30 : 38;
+    const ky = dy + desk.d - 15;
+    svg.append(
+      keyboard(cx - kw / 2 - 4, ky, kw, 11),
+      el('ellipse', { cx: cx + kw / 2 + 4, cy: ky + 5.5, rx: 3, ry: 4.6, class: 'p-device-light', filter: 'url(#soft)' })
+    );
+
+    // Silla
+    const sy = dy + desk.d - 4;
+    const chair = el('g', { filter: 'url(#soft)' });
+    chair.append(
+      el('rect', { x: cx - 19, y: sy + 4, width: 3.5, height: 22, rx: 1.75, class: 'p-chair' }),
+      el('rect', { x: cx + 15.5, y: sy + 4, width: 3.5, height: 22, rx: 1.75, class: 'p-chair' }),
+      el('rect', { x: cx - 15, y: sy, width: 30, height: 30, rx: 9, class: 'p-chair-seat' }),
+      el('rect', { x: cx - 17, y: sy + 30, width: 34, height: 7, rx: 3.5, class: 'p-chair' })
+    );
+    svg.append(chair);
+
+    // Cotas de la mesa
+    const fx = dx + desk.w + 5;
+    svg.append(
+      el('line', { x1: fx, y1: dy, x2: fx, y2: dy + desk.d, class: 'p-dim' }),
+      el('line', { x1: fx - 2, y1: dy, x2: fx + 2, y2: dy, class: 'p-dim' }),
+      el('line', { x1: fx - 2, y1: dy + desk.d, x2: fx + 2, y2: dy + desk.d, class: 'p-dim' }),
+      tag(fx + 1.5, dy + desk.d / 2, `${desk.d} cm`, 'start'),
+      tag(dx + 1, dy + desk.d + 6.5, `${desk.w} cm`, 'start')
+    );
+
+    svg.setAttribute('viewBox', `0 0 ${VB_W} ${dy + gapH + 2}`);
+  }
+
+  // ---------- Lista de compra ----------
+  function renderList(items) {
+    list.replaceChildren();
+    let total = 0;
+    for (const it of items) {
+      total += mid(it.price);
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span class="item-name"></span>
+        <span class="item-price"></span>
+        <span class="item-detail"></span>
+        <a class="item-link" rel="sponsored nofollow noopener" target="_blank">Ver en Amazon</a>`;
+      li.querySelector('.item-name').textContent = it.name;
+      li.querySelector('.item-price').textContent = it.price[0] === it.price[1] ? `≈ ${it.price[0]} €` : `${it.price[0]}–${it.price[1]} €`;
+      li.querySelector('.item-detail').textContent = it.detail;
+      li.querySelector('.item-link').href = it.url || '#';
+      list.append(li);
+    }
+    totalEl.textContent = euros(total);
+    return euros(total);
+  }
+
+  // ---------- Actualizar todo ----------
+  function update() {
+    const budget = Number(form.querySelector('input[name="budget"]:checked').value);
+    const gap = Number(space.value);
+    const isCoding = coding.checked;
+    const kit = kits[budget];
+    const desk = deskFor(gap, budget);
+
+    spaceOut.textContent = `${gap} cm`;
+
+    const items = [
+      desk,
+      kit.chair,
+      kit.screen,
+      isCoding ? kit.inputCoding : kit.input,
+      kit.lamp,
+      kit.extra
+    ];
+
+    drawPlan(gap, desk, kit, isCoding);
+    const total = renderList(items);
+
+    const spare = gap - desk.w;
+    const fit = spare === 0 ? 'encaja justo' : `te sobran ${spare} cm`;
+    const money = total <= budget ? `y te quedan unos ${budget - total} € de margen` : `y te pasas unos ${total - budget} €`;
+    caption.textContent = `Mesa de ${desk.w} × ${desk.d} cm en un hueco de ${gap} cm: ${fit}, ${money}.`;
+  }
+
+  form.addEventListener('input', update);
+  update();
+})();

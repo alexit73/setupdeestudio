@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup de estudio barato para habitaciones pequeñas | Setup de Estudio</title>
+  <meta name="description" content="Monta tu escritorio de estudio según tu presupuesto y el hueco que tienes. Configurador con plano a escala, comparativas de sillas, escritorios, flexos y monitores.">
+  <link rel="canonical" href="https://setupdeestudio.es/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <a class="skip-link" href="#configurador">Saltar al configurador</a>
+
+  <header class="site-header">
+    <nav class="container d-flex align-items-center justify-content-between py-3" aria-label="Principal">
+      <a class="brand" href="index.html">setup<span class="brand-dot">.</span>de estudio</a>
+      <ul class="nav-links list-unstyled d-none d-md-flex mb-0">
+        <li><a href="#configurador">Configurador</a></li>
+        <li><a href="#categorias">Comparativas</a></li>
+        <li><a href="#guias">Guías</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO = CONFIGURADOR -->
+    <section id="configurador" class="hero">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <h1 class="hero-title">Tu escritorio de estudio, a la medida de tu cuarto y de tu bolsillo.</h1>
+            <p class="hero-lead">Dinos cuánto quieres gastar y cuánto hueco tienes. Te dibujamos el escritorio a escala y te decimos qué comprar.</p>
+
+            <form class="config" id="configForm" aria-describedby="configHelp">
+              <fieldset class="config-group">
+                <legend>Presupuesto total</legend>
+                <div class="chips" role="radiogroup">
+                  <input type="radio" class="btn-check" name="budget" id="b300" value="300">
+                  <label class="chip" for="b300">300 €</label>
+                  <input type="radio" class="btn-check" name="budget" id="b500" value="500" checked>
+                  <label class="chip" for="b500">500 €</label>
+                  <input type="radio" class="btn-check" name="budget" id="b800" value="800">
+                  <label class="chip" for="b800">800 €</label>
+                </div>
+              </fieldset>
+
+              <div class="config-group">
+                <label for="space" class="config-label">Ancho del hueco para el escritorio</label>
+                <div class="d-flex align-items-center gap-3">
+                  <input type="range" class="form-range" id="space" min="60" max="160" step="5" value="110" aria-describedby="spaceOut">
+                  <output id="spaceOut" class="space-out" for="space">110 cm</output>
+                </div>
+              </div>
+
+              <div class="config-group form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="coding">
+                <label class="form-check-label" for="coding">Estudio informática o programación</label>
+              </div>
+              <p id="configHelp" class="visually-hidden">El plano y la lista de compra se actualizan al cambiar cualquier opción.</p>
+            </form>
+          </div>
+
+          <div class="col-lg-7">
+            <figure class="plan room" aria-labelledby="planCaption">
+              <svg id="planSvg" viewBox="0 0 180 150" role="img" aria-labelledby="planCaption"></svg>
+              <figcaption id="planCaption" class="plan-caption"></figcaption>
+            </figure>
+
+            <div class="shopping" aria-live="polite">
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <h2 class="shopping-title">Tu lista de compra</h2>
+                <p class="shopping-total mb-0">≈ <span id="total">0</span> €</p>
+              </div>
+              <ol id="shoppingList" class="shopping-list list-unstyled mb-2"></ol>
+              <p class="shopping-note">Precios orientativos de diciembre de 2026. Cada enlace lleva al producto en Amazon, donde verás el precio actual.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section id="categorias" class="section">
+      <div class="container">
+        <h2 class="section-title">Qué mirar antes de comprar cada pieza</h2>
+        <p class="section-lead">Comparativas con lo que de verdad importa en un cuarto pequeño: medidas, ruido y cuánto aguanta el uso diario.</p>
+
+        <div class="cat-list">
+          <a class="cat" href="sillas.html">
+            <span class="cat-name">Silla de escritorio</span>
+            <span class="cat-desc">Respaldo con apoyo lumbar y asiento que baje a tu altura. Evita la piel sintética si estudias en verano.</span>
+            <span class="cat-price">desde 55 €</span>
+          </a>
+          <a class="cat" href="escritorios.html">
+            <span class="cat-name">Escritorio</span>
+            <span class="cat-desc">Con 50 cm de fondo ya caben portátil y apuntes. Plegable si el cuarto es compartido.</span>
+            <span class="cat-price">desde 35 €</span>
+          </a>
+          <a class="cat" href="#" aria-disabled="true">
+            <span class="cat-name">Flexo</span>
+            <span class="cat-desc">Luz neutra regulable y brazo que llegue al centro de la mesa sin ocupar sitio.</span>
+            <span class="cat-price">desde 20 €</span>
+          </a>
+          <a class="cat" href="#" aria-disabled="true">
+            <span class="cat-name">Monitor</span>
+            <span class="cat-desc">24 pulgadas e IPS es el punto dulce para estudiar y programar sin que se coma la mesa.</span>
+            <span class="cat-price">desde 100 €</span>
+          </a>
+          <a class="cat" href="#" aria-disabled="true">
+            <span class="cat-name">Teclado y ratón</span>
+            <span class="cat-desc">Distribución española con ñ. Si programas, un mecánico compacto deja más mesa libre.</span>
+            <span class="cat-price">desde 25 €</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUÍAS -->
+    <section id="guias" class="section section-guides">
+      <div class="container">
+        <div class="guides-wrap">
+        <h2 class="section-title">Guías para montar y ordenar tu sitio de estudio</h2>
+        <div class="row g-4 mt-2">
+          <article class="col-md-4 guide">
+            <h3><a href="#">Cómo montar un escritorio para estudiar en una habitación pequeña</a></h3>
+            <p>Medidas mínimas, dónde poner la luz y cómo ganar espacio en vertical.</p>
+          </article>
+          <article class="col-md-4 guide">
+            <h3><a href="#">Qué llevar a una residencia universitaria para estudiar</a></h3>
+            <p>La lista corta de lo imprescindible, y lo que puedes dejar en casa.</p>
+          </article>
+          <article class="col-md-4 guide">
+            <h3><a href="#">Setup para estudiar programación con poco dinero</a></h3>
+            <p>Monitor, teclado y portátil: dónde merece la pena gastar y dónde no.</p>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <p class="brand mb-2">setup<span class="brand-dot">.</span>de estudio</p>
+          <p class="footer-note">Como Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Eso no cambia el precio que pagas.</p>
+        </div>
+        <div class="col-md-6">
+          <ul class="footer-links list-unstyled mb-0">
+            <li><a href="legal.html#aviso-legal">Aviso legal</a></li>
+            <li><a href="legal.html#privacidad">Política de privacidad</a></li>
+            <li><a href="legal.html#cookies">Política de cookies</a></li>
+            <li><button type="button" data-cookie-settings>Configurar cookies</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cookies.js"></script>
+</body>
+</html>
