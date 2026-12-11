@@ -52,7 +52,7 @@
     500: {
       chair: { name: 'Silla SONGMICS OBN041L01', detail: 'Lumbar adaptable y reposacabezas.', price: [70, 80], url: 'https://link.amazon/B04xLw9SY' },
       lamp: { name: 'Flexo Lendoo LED', detail: '5 tonos de luz y USB para cargar el móvil.', price: [26, 26], url: 'https://link.amazon/B05n8AG7w' },
-      screen: { type: 'monitor', size: 54, name: 'Monitor 24" Full HD IPS', detail: 'El tamaño justo para una mesa pequeña.', price: [100, 130] },
+      screen: { type: 'monitor', size: 54, name: 'Monitor Philips 24" Full HD', detail: 'IPS a 120 Hz: el tamaño justo para una mesa pequeña.', price: [82, 82], url: 'https://link.amazon/B0d4TQGg9' },
       input: { name: 'Teclado y ratón inalámbricos', detail: 'Distribución española con ñ.', price: [30, 45] },
       inputCoding: { name: 'Teclado mecánico TKL con ñ + ratón', detail: 'Sin teclado numérico: más sitio para el ratón.', price: [55, 75] },
       extra: { name: 'Organizador de cables bajo la mesa', detail: 'Bandeja que esconde regleta y cables.', price: [12, 18] }
@@ -60,7 +60,8 @@
     800: {
       chair: { name: 'Silla Hbada P5', detail: 'Lumbar, brazos y reposacabezas regulables, con reposapiés.', price: [150, 165], url: 'https://link.amazon/A07vO8tir' },
       lamp: { name: 'Flexo Neatfi XL', detail: 'Cabezal de 50 cm: luz para toda la mesa.', price: [136, 136], url: 'https://link.amazon/B0cawujnS' },
-      screen: { type: 'monitor', size: 61, name: 'Monitor 27" QHD IPS', detail: 'Dos documentos lado a lado sin forzar la vista.', price: [160, 200] },
+      screen: { type: 'monitor', size: 61, name: 'Monitor AOC 27" QHD', detail: 'Dos documentos lado a lado sin forzar la vista.', price: [140, 140], url: 'https://link.amazon/B05O4Hkt2' },
+      screenCoding: { type: 'monitor', size: 61, name: 'Monitor Philips 27" QHD con USB-C', detail: 'Un solo cable: imagen y carga del portátil.', price: [167, 167], url: 'https://link.amazon/B04eME3tW' },
       input: { name: 'Teclado y ratón inalámbricos de gama media', detail: 'Silenciosos, con ñ y batería recargable.', price: [60, 90] },
       inputCoding: { name: 'Teclado mecánico 75 % con ñ + ratón ergonómico', detail: 'Programable y cómodo para muchas horas.', price: [80, 110] },
       extra: { name: 'Brazo para monitor', detail: 'Libera el fondo de la mesa.', price: [30, 45] }
@@ -156,8 +157,9 @@
     svg.append(el('ellipse', { cx: lx, cy: ly + 6, rx: isBar ? 42 : 30, ry: isBar ? 22 : 24, fill: 'url(#glow)', 'clip-path': 'url(#deskClip)' }));
 
     // Pantalla
-    if (kit.screen.type === 'monitor') {
-      const mw = kit.screen.size;
+    const screen = (isCoding && kit.screenCoding) || kit.screen;
+    if (screen.type === 'monitor') {
+      const mw = screen.size;
       const g = el('g', { filter: 'url(#soft)' });
       g.append(
         el('rect', { x: cx - 8, y: dy + 4, width: 16, height: 8, rx: 2, class: 'p-device' }),
@@ -255,7 +257,7 @@
     const items = [
       desk,
       kit.chair,
-      kit.screen,
+      (isCoding && kit.screenCoding) || kit.screen,
       isCoding ? kit.inputCoding : kit.input,
       kit.lamp,
       kit.extra
