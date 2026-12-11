@@ -44,10 +44,13 @@
     300: {
       chair: { name: 'Silla SONGMICS OBN22BK', detail: 'Malla, altura regulable e inclinación.', price: [50, 60], url: 'https://link.amazon/B0fGTiLyT' },
       lamp: { name: 'Flexo SKYLEO con pinza', detail: 'Se sujeta al borde: no ocupa mesa.', price: [22, 22], url: 'https://link.amazon/B005pKuhE' },
-      screen: { type: 'stand', name: 'Soporte elevador para portátil', detail: 'Sube la pantalla a la altura de los ojos.', price: [20, 30] },
+      screen: { type: 'stand', name: 'Soporte para portátil Babacom', detail: 'Aluminio, 5 alturas: pantalla a la altura de los ojos.', price: [13, 13], url: 'https://link.amazon/B082WhQLB' },
       input: { name: 'Teclado y ratón Logitech MK270', detail: 'Inalámbricos, en español con ñ.', price: [20, 20], url: 'https://link.amazon/B03tKNviC' },
       inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
-      extra: { name: 'Regleta con USB', detail: 'Un solo enchufe para todo.', price: [12, 18] }
+      extras: [
+        { name: 'Hub USB Acer de 4 puertos', detail: 'Más USB para teclado, ratón y pendrive.', price: [12, 12], url: 'https://link.amazon/B04QYQU0J' },
+        { name: 'Regleta ROOTOMA con USB-C', detail: '3 enchufes y 4 USB en 1,5 m.', price: [16, 16], url: 'https://link.amazon/B08jMt8Hp' }
+      ]
     },
     500: {
       chair: { name: 'Silla SONGMICS OBN041L01', detail: 'Lumbar adaptable y reposacabezas.', price: [70, 80], url: 'https://link.amazon/B04xLw9SY' },
@@ -55,7 +58,10 @@
       screen: { type: 'monitor', size: 54, name: 'Monitor Philips 24" Full HD', detail: 'IPS a 120 Hz: el tamaño justo para una mesa pequeña.', price: [82, 82], url: 'https://link.amazon/B0d4TQGg9' },
       input: { name: 'Teclado y ratón Logitech MK270', detail: 'Inalámbricos, en español con ñ.', price: [20, 20], url: 'https://link.amazon/B03tKNviC' },
       inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
-      extra: { name: 'Organizador de cables bajo la mesa', detail: 'Bandeja que esconde regleta y cables.', price: [12, 18] }
+      extras: [
+        { name: 'Regleta JSVER de 8 enchufes', detail: '8 enchufes y 4 USB, con protección.', price: [22, 22], url: 'https://link.amazon/B03WPQnFL' },
+        { name: 'Canaleta Amazon Basics', detail: 'Esconde los cables por la pared, sin taladrar.', price: [8, 8], url: 'https://link.amazon/B09RM5wfq' }
+      ]
     },
     800: {
       chair: { name: 'Silla Hbada P5', detail: 'Lumbar, brazos y reposacabezas regulables, con reposapiés.', price: [150, 165], url: 'https://link.amazon/A07vO8tir' },
@@ -64,7 +70,10 @@
       screenCoding: { type: 'monitor', size: 61, name: 'Monitor Philips 27" QHD con USB-C', detail: 'Un solo cable: imagen y carga del portátil.', price: [167, 167], url: 'https://link.amazon/B04eME3tW' },
       input: { name: 'Teclado y ratón Logitech MK540', detail: 'Más cómodos, batería de hasta 3 años.', price: [35, 35], url: 'https://link.amazon/B07mrj0Au' },
       inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
-      extra: { name: 'Brazo para monitor', detail: 'Libera el fondo de la mesa.', price: [30, 45] }
+      extras: [
+        { name: 'Brazo para monitor Amazon Basics', detail: 'Hasta 32 pulgadas: libera el fondo de la mesa.', price: [25, 25], url: 'https://link.amazon/B0752dwCr' },
+        { name: 'Regleta JSVER de 8 enchufes', detail: '8 enchufes y 4 USB, con protección.', price: [22, 22], url: 'https://link.amazon/B03WPQnFL' }
+      ]
     }
   };
 
@@ -260,7 +269,7 @@
       (isCoding && kit.screenCoding) || kit.screen,
       isCoding ? kit.inputCoding : kit.input,
       kit.lamp,
-      kit.extra
+      ...kit.extras
     ];
 
     drawPlan(gap, desk, kit, isCoding);
