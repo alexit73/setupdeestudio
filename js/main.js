@@ -43,7 +43,7 @@
   const kits = {
     300: {
       chair: { name: 'Silla SONGMICS OBN22BK', detail: 'Malla, altura regulable e inclinación.', price: [50, 60], url: 'https://link.amazon/B0fGTiLyT' },
-      lamp: { name: 'Flexo LED regulable', detail: 'Luz neutra y brazo flexible.', price: [20, 30] },
+      lamp: { name: 'Flexo SKYLEO con pinza', detail: 'Se sujeta al borde: no ocupa mesa.', price: [22, 22], url: 'https://link.amazon/B005pKuhE' },
       screen: { type: 'stand', name: 'Soporte elevador para portátil', detail: 'Sube la pantalla a la altura de los ojos.', price: [20, 30] },
       input: { name: 'Teclado y ratón inalámbricos', detail: 'Distribución española con ñ.', price: [25, 35] },
       inputCoding: { name: 'Teclado mecánico económico con ñ', detail: 'Formato compacto: deja más mesa libre.', price: [35, 45] },
@@ -51,7 +51,7 @@
     },
     500: {
       chair: { name: 'Silla SONGMICS OBN041L01', detail: 'Lumbar adaptable y reposacabezas.', price: [70, 80], url: 'https://link.amazon/B04xLw9SY' },
-      lamp: { name: 'Flexo LED con regulación de color', detail: 'Temperatura de luz ajustable y carga USB.', price: [30, 45] },
+      lamp: { name: 'Flexo Lendoo LED', detail: '5 tonos de luz y USB para cargar el móvil.', price: [26, 26], url: 'https://link.amazon/B05n8AG7w' },
       screen: { type: 'monitor', size: 54, name: 'Monitor 24" Full HD IPS', detail: 'El tamaño justo para una mesa pequeña.', price: [100, 130] },
       input: { name: 'Teclado y ratón inalámbricos', detail: 'Distribución española con ñ.', price: [30, 45] },
       inputCoding: { name: 'Teclado mecánico TKL con ñ + ratón', detail: 'Sin teclado numérico: más sitio para el ratón.', price: [55, 75] },
@@ -59,7 +59,7 @@
     },
     800: {
       chair: { name: 'Silla Hbada P5', detail: 'Lumbar, brazos y reposacabezas regulables, con reposapiés.', price: [150, 165], url: 'https://link.amazon/A07vO8tir' },
-      lamp: { name: 'Lámpara de barra para monitor', detail: 'Ilumina la mesa sin ocupar sitio.', price: [45, 60] },
+      lamp: { name: 'Flexo Neatfi XL', detail: 'Cabezal de 50 cm: luz para toda la mesa.', price: [136, 136], url: 'https://link.amazon/B0cawujnS' },
       screen: { type: 'monitor', size: 61, name: 'Monitor 27" QHD IPS', detail: 'Dos documentos lado a lado sin forzar la vista.', price: [160, 200] },
       input: { name: 'Teclado y ratón inalámbricos de gama media', detail: 'Silenciosos, con ñ y batería recargable.', price: [60, 90] },
       inputCoding: { name: 'Teclado mecánico 75 % con ñ + ratón ergonómico', detail: 'Programable y cómodo para muchas horas.', price: [80, 110] },
@@ -177,7 +177,7 @@
 
     // Flexo
     if (isBar) {
-      svg.append(el('rect', { x: cx - 22, y: dy + 0.6, width: 44, height: 1.8, rx: 0.9, class: 'p-lamp-head' }));
+      svg.append(el('rect', { x: cx - 25, y: dy + 0.6, width: 50, height: 2.2, rx: 1.1, class: 'p-lamp-head' }));
     } else {
       const g = el('g', { filter: 'url(#soft)' });
       g.append(
