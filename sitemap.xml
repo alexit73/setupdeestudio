@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://setupdeestudio.es/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://setupdeestudio.es/sillas.html</loc>
@@ -22,6 +22,18 @@
   </url>
   <url>
     <loc>https://setupdeestudio.es/teclados.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://setupdeestudio.es/guia-escritorio-habitacion-pequena.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://setupdeestudio.es/guia-residencia-universitaria.html</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://setupdeestudio.es/guia-setup-programacion.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>
