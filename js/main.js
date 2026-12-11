@@ -45,16 +45,16 @@
       chair: { name: 'Silla SONGMICS OBN22BK', detail: 'Malla, altura regulable e inclinación.', price: [50, 60], url: 'https://link.amazon/B0fGTiLyT' },
       lamp: { name: 'Flexo SKYLEO con pinza', detail: 'Se sujeta al borde: no ocupa mesa.', price: [22, 22], url: 'https://link.amazon/B005pKuhE' },
       screen: { type: 'stand', name: 'Soporte elevador para portátil', detail: 'Sube la pantalla a la altura de los ojos.', price: [20, 30] },
-      input: { name: 'Teclado y ratón inalámbricos', detail: 'Distribución española con ñ.', price: [25, 35] },
-      inputCoding: { name: 'Teclado mecánico económico con ñ', detail: 'Formato compacto: deja más mesa libre.', price: [35, 45] },
+      input: { name: 'Teclado y ratón Logitech MK270', detail: 'Inalámbricos, en español con ñ.', price: [20, 20], url: 'https://link.amazon/B03tKNviC' },
+      inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
       extra: { name: 'Regleta con USB', detail: 'Un solo enchufe para todo.', price: [12, 18] }
     },
     500: {
       chair: { name: 'Silla SONGMICS OBN041L01', detail: 'Lumbar adaptable y reposacabezas.', price: [70, 80], url: 'https://link.amazon/B04xLw9SY' },
       lamp: { name: 'Flexo Lendoo LED', detail: '5 tonos de luz y USB para cargar el móvil.', price: [26, 26], url: 'https://link.amazon/B05n8AG7w' },
       screen: { type: 'monitor', size: 54, name: 'Monitor Philips 24" Full HD', detail: 'IPS a 120 Hz: el tamaño justo para una mesa pequeña.', price: [82, 82], url: 'https://link.amazon/B0d4TQGg9' },
-      input: { name: 'Teclado y ratón inalámbricos', detail: 'Distribución española con ñ.', price: [30, 45] },
-      inputCoding: { name: 'Teclado mecánico TKL con ñ + ratón', detail: 'Sin teclado numérico: más sitio para el ratón.', price: [55, 75] },
+      input: { name: 'Teclado y ratón Logitech MK270', detail: 'Inalámbricos, en español con ñ.', price: [20, 20], url: 'https://link.amazon/B03tKNviC' },
+      inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
       extra: { name: 'Organizador de cables bajo la mesa', detail: 'Bandeja que esconde regleta y cables.', price: [12, 18] }
     },
     800: {
@@ -62,8 +62,8 @@
       lamp: { name: 'Flexo Neatfi XL', detail: 'Cabezal de 50 cm: luz para toda la mesa.', price: [136, 136], url: 'https://link.amazon/B0cawujnS' },
       screen: { type: 'monitor', size: 61, name: 'Monitor AOC 27" QHD', detail: 'Dos documentos lado a lado sin forzar la vista.', price: [140, 140], url: 'https://link.amazon/B05O4Hkt2' },
       screenCoding: { type: 'monitor', size: 61, name: 'Monitor Philips 27" QHD con USB-C', detail: 'Un solo cable: imagen y carga del portátil.', price: [167, 167], url: 'https://link.amazon/B04eME3tW' },
-      input: { name: 'Teclado y ratón inalámbricos de gama media', detail: 'Silenciosos, con ñ y batería recargable.', price: [60, 90] },
-      inputCoding: { name: 'Teclado mecánico 75 % con ñ + ratón ergonómico', detail: 'Programable y cómodo para muchas horas.', price: [80, 110] },
+      input: { name: 'Teclado y ratón Logitech MK540', detail: 'Más cómodos, batería de hasta 3 años.', price: [35, 35], url: 'https://link.amazon/B07mrj0Au' },
+      inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
       extra: { name: 'Brazo para monitor', detail: 'Libera el fondo de la mesa.', price: [30, 45] }
     }
   };
