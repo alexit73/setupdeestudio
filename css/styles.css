@@ -582,3 +582,102 @@ a { text-underline-offset: 0.22em; }
 @media (max-width: 991.98px) {
   .row.g-5 { --bs-gutter-x: 1.5rem; }
 }
+
+/* ---------- Reparto del presupuesto ---------- */
+.split {
+  margin-top: 1.25rem;
+  background: var(--superficie);
+  border-radius: var(--r-panel);
+  padding: 1.5rem 1.75rem;
+}
+.split-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.9rem; }
+.split-title { font-size: 1rem; font-weight: 600; margin: 0; }
+.split-sum { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.split-bar {
+  display: flex;
+  height: 14px;
+  border-radius: var(--r-ctrl);
+  overflow: hidden;
+  background: var(--fondo);
+  gap: 2px;
+}
+.split-seg { display: block; height: 100%; transition: width 0.4s cubic-bezier(.2,.7,.2,1); }
+.split-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.25rem;
+  margin: 1rem 0 0;
+  font-size: var(--t-sm);
+}
+.split-legend li { display: grid; grid-template-columns: 0.7rem 1fr auto; align-items: center; gap: 0.5rem; }
+.split-dot { width: 0.7rem; height: 0.7rem; border-radius: 3px; }
+.split-name { color: var(--gris); }
+.split-val { font-weight: 600; font-variant-numeric: tabular-nums; }
+.split-mesa { background: var(--roble); }
+.split-silla { background: #4A5468; }
+.split-pantalla { background: var(--tinta); }
+.split-teclado { background: #8A93A6; }
+.split-luz { background: var(--ambar); }
+.split-extras { background: #B9C4F5; }
+.split-margen { background: repeating-linear-gradient(135deg, #E6E8E2 0 4px, #F4F5F2 4px 8px); box-shadow: inset 0 0 0 1px var(--linea); }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--linea); }
+.share-btn {
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-ctrl);
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  font-size: var(--t-sm);
+  color: var(--tinta);
+}
+.share-btn:hover { border-color: var(--cobalto); color: var(--cobalto); }
+.share-msg { font-size: var(--t-sm); color: var(--gris); word-break: break-all; }
+
+/* ---------- Cabeceras de sección a dos columnas ---------- */
+@media (min-width: 992px) {
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; margin-bottom: 2.5rem; }
+  .section-head .section-title, .section-head .section-lead { margin-bottom: 0; }
+}
+
+/* ---------- Iconos ---------- */
+.cat-name { display: inline-flex; align-items: center; gap: 0.75rem; }
+.cat { align-items: center; }
+.cat-icon, .guide-icon {
+  width: 1.6rem; height: 1.6rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.cat-icon { color: var(--cobalto); }
+.guide-icon { width: 2rem; height: 2rem; color: var(--ambar); margin-bottom: 1rem; display: block; }
+.guide-meta { margin-top: 0.75rem !important; font-size: var(--t-sm); color: #8D95A5 !important; }
+
+/* ---------- Ejemplo de filtro ---------- */
+.example {
+  margin-top: 2rem;
+  background: var(--fondo);
+  border-radius: var(--r-item);
+  padding: 1.25rem 1.4rem;
+}
+.example-title { font-weight: 700; margin-bottom: 0.75rem; }
+.example-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px dashed var(--linea); font-size: var(--t-sm); }
+.example-list li span:first-child { color: var(--gris); }
+.example-list li span:last-child { font-weight: 600; text-align: right; }
+.example-verdict { margin: 0.85rem 0 0; font-size: var(--t-sm); color: var(--cobalto-osc); font-weight: 600; }
+
+/* ---------- Llamada al configurador ---------- */
+.cta-card {
+  background: var(--tinta);
+  color: #fff;
+  border-radius: var(--r-panel);
+  padding: 1.6rem 1.75rem;
+}
+.cta-title { font-size: var(--t-md); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+.cta-card p { color: #B8BFCC; }
+.cta-card .cta-title { color: #fff; }
+.cta-card :focus-visible { outline-color: var(--ambar); }
+@media (min-width: 992px) { .cta-card { position: sticky; top: 2rem; } }
+
+@media (max-width: 575.98px) {
+  .split { padding: 1.25rem; }
+  .split-legend { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .split-seg { transition: none; } }

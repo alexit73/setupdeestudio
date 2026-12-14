@@ -1,8 +1,8 @@
 /* =========================================================
    Configurador de setup: dibuja el escritorio a escala (1 unidad SVG = 1 cm)
    y genera la lista de compra según presupuesto, hueco y perfil.
-   Los enlaces de Amazon son provisionales: sustituye href="#"
-   por tu enlace de afiliado cuando elijas cada producto.
+   También muestra en qué se va el presupuesto y permite copiar
+   un enlace con la configuración (?presupuesto=500&hueco=110).
    ========================================================= */
 
 (() => {
@@ -14,6 +14,11 @@
   const caption = document.getElementById('planCaption');
   const list = document.getElementById('shoppingList');
   const totalEl = document.getElementById('total');
+  const splitBar = document.getElementById('splitBar');
+  const splitLegend = document.getElementById('splitLegend');
+  const splitSum = document.getElementById('splitSum');
+  const shareBtn = document.getElementById('shareBtn');
+  const shareMsg = document.getElementById('shareMsg');
 
   const VB_W = 180;          // ancho del viewBox (cm)
   const WALL_Y = 24;         // posición de la pared
@@ -253,6 +258,66 @@
     return euros(total);
   }
 
+  // ---------- Reparto del presupuesto ----------
+  const GROUPS = [
+    { key: 'mesa', label: 'Mesa' },
+    { key: 'silla', label: 'Silla' },
+    { key: 'pantalla', label: 'Pantalla' },
+    { key: 'teclado', label: 'Teclado y ratón' },
+    { key: 'luz', label: 'Flexo' },
+    { key: 'extras', label: 'Cables y enchufes' }
+  ];
+  function renderSplit(parts, budget, spent) {
+    if (!splitBar) return;
+    const scale = Math.max(budget, spent);
+    const rows = [...parts];
+    if (budget > spent) rows.push({ key: 'margen', label: 'Te sobra', value: budget - spent });
+    splitBar.replaceChildren(...rows.map((p) => {
+      const seg = document.createElement('span');
+      seg.className = `split-seg split-${p.key}`;
+      seg.style.width = `${(p.value / scale) * 100}%`;
+      return seg;
+    }));
+    splitBar.setAttribute('aria-label', rows.map((p) => `${p.label}: ${p.value} €`).join(', '));
+    splitLegend.replaceChildren(...rows.map((p) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="split-dot"></span><span class="split-name"></span><span class="split-val"></span>';
+      li.querySelector('.split-dot').classList.add(`split-${p.key}`);
+      li.querySelector('.split-name').textContent = p.label;
+      li.querySelector('.split-val').textContent = `${p.value} €`;
+      return li;
+    }));
+    splitSum.textContent = spent <= budget ? `≈ ${spent} de ${budget} €` : `≈ ${spent} €, ${spent - budget} € por encima`;
+  }
+
+  // ---------- Compartir la configuración ----------
+  function readUrl() {
+    const q = new URLSearchParams(location.search);
+    const b = q.get('presupuesto');
+    const h = Number(q.get('hueco'));
+    if (b && document.getElementById(`b${b}`)) document.getElementById(`b${b}`).checked = true;
+    if (h >= Number(space.min) && h <= Number(space.max)) space.value = String(Math.round(h / 5) * 5);
+    if (q.get('programacion') === '1') coding.checked = true;
+  }
+  function shareUrl() {
+    const budget = form.querySelector('input[name="budget"]:checked').value;
+    const q = new URLSearchParams({ presupuesto: budget, hueco: space.value });
+    if (coding.checked) q.set('programacion', '1');
+    return `${location.origin}${location.pathname}?${q}#configurador`;
+  }
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const url = shareUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        shareMsg.textContent = 'Enlace copiado. Pégalo donde quieras.';
+      } catch {
+        shareMsg.textContent = url;
+      }
+      if (window.gtag) window.gtag('event', 'compartir_setup', { pagina: location.pathname });
+    });
+  }
+
   // ---------- Actualizar todo ----------
   function update() {
     const budget = Number(form.querySelector('input[name="budget"]:checked').value);
@@ -275,6 +340,11 @@
     drawPlan(gap, desk, kit, isCoding);
     const total = renderList(items);
 
+    const extras = kit.extras.reduce((a, it) => a + mid(it.price), 0);
+    const values = [mid(items[0].price), mid(items[1].price), mid(items[2].price), mid(items[3].price), mid(items[4].price), extras];
+    renderSplit(GROUPS.map((g, i) => ({ ...g, value: Math.round(values[i]) })), budget, total);
+    if (shareMsg) shareMsg.textContent = '';
+
     const spare = gap - desk.w;
     const fit = spare === 0 ? 'encaja justo' : `te sobran ${spare} cm`;
     const money = total <= budget ? `y te quedan unos ${budget - total} € de margen` : `y te pasas unos ${total - budget} €`;
@@ -282,5 +352,6 @@
   }
 
   form.addEventListener('input', update);
+  readUrl();
   update();
 })();

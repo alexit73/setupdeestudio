@@ -81,6 +81,19 @@
               </div>
               <p id="configHelp" class="visually-hidden">El plano y la lista de compra se actualizan al cambiar cualquier opción.</p>
             </form>
+
+            <div class="split">
+              <div class="split-head">
+                <h2 class="split-title">En qué se va tu presupuesto</h2>
+                <span class="split-sum" id="splitSum">≈ 270 de 500 €</span>
+              </div>
+              <div class="split-bar" id="splitBar" role="img" aria-label="Mesa: 35 €, Silla: 75 €, Pantalla: 82 €, Teclado y ratón: 20 €, Flexo: 26 €, Cables y enchufes: 30 €, Te sobra: 230 €"><span class="split-seg split-mesa" style="width: 7%;"></span><span class="split-seg split-silla" style="width: 15%;"></span><span class="split-seg split-pantalla" style="width: 16.4%;"></span><span class="split-seg split-teclado" style="width: 4%;"></span><span class="split-seg split-luz" style="width: 5.2%;"></span><span class="split-seg split-extras" style="width: 6%;"></span><span class="split-seg split-margen" style="width: 46%;"></span></div>
+              <ul class="split-legend list-unstyled" id="splitLegend"><li><span class="split-dot split-mesa"></span><span class="split-name">Mesa</span><span class="split-val">35 €</span></li><li><span class="split-dot split-silla"></span><span class="split-name">Silla</span><span class="split-val">75 €</span></li><li><span class="split-dot split-pantalla"></span><span class="split-name">Pantalla</span><span class="split-val">82 €</span></li><li><span class="split-dot split-teclado"></span><span class="split-name">Teclado y ratón</span><span class="split-val">20 €</span></li><li><span class="split-dot split-luz"></span><span class="split-name">Flexo</span><span class="split-val">26 €</span></li><li><span class="split-dot split-extras"></span><span class="split-name">Cables y enchufes</span><span class="split-val">30 €</span></li><li><span class="split-dot split-margen"></span><span class="split-name">Te sobra</span><span class="split-val">230 €</span></li></ul>
+              <div class="share">
+                <button type="button" class="share-btn" id="shareBtn">Copiar enlace de este setup</button>
+                <span class="share-msg" id="shareMsg" role="status"></span>
+              </div>
+            </div>
           </div>
 
           <div class="col-lg-7">
@@ -133,32 +146,34 @@
     <!-- CATEGORÍAS -->
     <section id="categorias" class="section">
       <div class="container">
-        <h2 class="section-title">Qué mirar antes de comprar cada pieza</h2>
-        <p class="section-lead">Comparativas con lo que de verdad importa en un cuarto pequeño: medidas, ruido y cuánto aguanta el uso diario.</p>
+        <div class="section-head">
+          <h2 class="section-title">Qué mirar antes de comprar cada pieza</h2>
+          <p class="section-lead">Comparativas con lo que de verdad importa en un cuarto pequeño: medidas, ruido y cuánto aguanta el uso diario.</p>
+        </div>
 
         <div class="cat-list">
           <a class="cat" href="sillas.html">
-            <span class="cat-name">Silla de escritorio</span>
+            <span class="cat-name"><svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v9H8zM6 12h12M9 15v6M15 15v6M7 21h4M13 21h4M12 12v3"/></svg>Silla de escritorio</span>
             <span class="cat-desc">Respaldo con apoyo lumbar y asiento que baje a tu altura. Evita la piel sintética si estudias en verano.</span>
             <span class="cat-price">desde 55 €</span>
           </a>
           <a class="cat" href="escritorios.html">
-            <span class="cat-name">Escritorio</span>
+            <span class="cat-name"><svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M4 8v12M20 8v12M14 8v6h6"/></svg>Escritorio</span>
             <span class="cat-desc">Con 50 cm de fondo ya caben portátil y apuntes. Plegable si el cuarto es compartido.</span>
             <span class="cat-price">desde 35 €</span>
           </a>
           <a class="cat" href="flexos.html">
-            <span class="cat-name">Flexo</span>
+            <span class="cat-name"><svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21h8M10 21V13l6-6M12 4l7 3-2 4-6-3zM15 13l1.5 2"/></svg>Flexo</span>
             <span class="cat-desc">Luz neutra regulable y brazo que llegue al centro de la mesa sin ocupar sitio.</span>
             <span class="cat-price">desde 22 €</span>
           </a>
           <a class="cat" href="monitores.html">
-            <span class="cat-name">Monitor</span>
+            <span class="cat-name"><svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg>Monitor</span>
             <span class="cat-desc">24 pulgadas e IPS es el punto dulce para estudiar y programar sin que se coma la mesa.</span>
             <span class="cat-price">desde 82 €</span>
           </a>
           <a class="cat" href="teclados.html">
-            <span class="cat-name">Teclado y ratón</span>
+            <span class="cat-name"><svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 11h.01M10 11h.01M14 11h.01M18 11h.01M7 14h10"/></svg>Teclado y ratón</span>
             <span class="cat-desc">Distribución española con ñ. Si programas, un mecánico te durará años.</span>
             <span class="cat-price">desde 20 €</span>
           </a>
@@ -169,8 +184,10 @@
     <!-- MEDIDAS -->
     <section id="medidas" class="section section-measures">
       <div class="container">
-        <h2 class="section-title">Seis medidas para estudiar cómodo</h2>
-        <p class="section-lead">Da igual lo que gastes: si estas medidas no cuadran, acabarás con la espalda cargada. Compruébalas antes de comprar.</p>
+        <div class="section-head">
+          <h2 class="section-title">Seis medidas para estudiar cómodo</h2>
+          <p class="section-lead">Da igual lo que gastes: si estas medidas no cuadran, acabarás con la espalda cargada. Compruébalas antes de comprar.</p>
+        </div>
         <div class="row g-5 align-items-center">
           <div class="col-lg-7">
             <figure class="measure-figure mb-0">
@@ -254,16 +271,22 @@
         <h2 class="section-title">Guías para montar y ordenar tu sitio de estudio</h2>
         <div class="row g-4 mt-2">
           <article class="col-md-4 guide">
+            <svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h7v5H3M15 21v-5h6"/></svg>
             <h3><a href="guia-escritorio-habitacion-pequena.html">Cómo montar un escritorio para estudiar en una habitación pequeña</a></h3>
             <p>Medidas mínimas, dónde poner la luz y cómo ganar espacio en vertical.</p>
+            <p class="guide-meta">6 minutos de lectura</p>
           </article>
           <article class="col-md-4 guide">
+            <svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/></svg>
             <h3><a href="guia-residencia-universitaria.html">Qué llevar a una residencia universitaria para estudiar</a></h3>
             <p>La lista corta de lo imprescindible, y lo que puedes dejar en casa.</p>
+            <p class="guide-meta">5 minutos de lectura</p>
           </article>
           <article class="col-md-4 guide">
+            <svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
             <h3><a href="guia-setup-programacion.html">Setup para estudiar programación con poco dinero</a></h3>
             <p>Monitor, teclado y portátil: dónde merece la pena gastar y dónde no.</p>
+            <p class="guide-meta">6 minutos de lectura</p>
           </article>
         </div>
         </div>
@@ -278,6 +301,16 @@
             <h2 class="section-title">Cómo elegimos cada producto</h2>
             <p class="section-lead mb-3">No probamos productos en un laboratorio. Hacemos algo más útil para tu bolsillo: filtrar lo que funciona para estudiar en poco espacio.</p>
             <p><a href="sobre.html">Quién hace esta web</a></p>
+            <div class="example">
+              <p class="example-title">Ejemplo: escritorio Devoko 100&nbsp;×&nbsp;50</p>
+              <ul class="example-list list-unstyled mb-0">
+                <li><span>Opiniones</span><span>4,6 de 5 con 1.268</span></li>
+                <li><span>Medidas</span><span>100 × 50 cm</span></li>
+                <li><span>Estilo</span><span>Metal y madera, sin adornos</span></li>
+                <li><span>Precio</span><span>34,99 € el 11 dic</span></li>
+              </ul>
+              <p class="example-verdict">Pasa todos los filtros y es el más barato de nuestra lista: por eso es el que recomendamos.</p>
+            </div>
           </div>
           <div class="col-lg-8">
             <dl class="method-list mb-0">
@@ -300,6 +333,11 @@
           <div class="col-lg-4">
             <h2 class="section-title">Preguntas frecuentes</h2>
             <p class="section-lead">¿Tienes otra duda? Escríbenos a <a href="mailto:alejandrogafiliado@gmail.com">alejandrogafiliado@gmail.com</a>.</p>
+            <div class="cta-card">
+              <p class="cta-title">¿No sabes por dónde empezar?</p>
+              <p>Dinos tu hueco y tu presupuesto, y te dibujamos el escritorio con la lista de compra.</p>
+              <a class="btn btn-posit" href="#configurador">Abrir el configurador</a>
+            </div>
           </div>
           <div class="col-lg-8 faq-list">
           <details class="faq-item">
