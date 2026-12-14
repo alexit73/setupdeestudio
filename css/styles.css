@@ -482,3 +482,103 @@ a { text-underline-offset: 0.22em; }
 .related h2 { font-size: var(--t-md); margin: 0 0 0.75rem; }
 .related li + li { margin-top: 0.5rem; }
 .related a { color: var(--cobalto); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* ---------- Medidas ---------- */
+.section-measures { background: var(--superficie); padding-top: 1rem; }
+.measure-figure {
+  background: var(--fondo);
+  border-radius: var(--r-panel);
+  padding: 1.5rem 1.5rem 1rem;
+  overflow: hidden;
+}
+.measure-svg { display: block; width: 100%; height: auto; }
+.measure-list li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.measure-list li:first-child { padding-top: 0; }
+.measure-list li:last-child { border-bottom: 0; }
+.measure-list strong { font-weight: 700; }
+.measure-list div { color: var(--gris); line-height: 1.45; }
+.measure-list strong { color: var(--tinta); }
+.measure-n {
+  width: 2rem; height: 2rem;
+  display: inline-grid; place-items: center;
+  border-radius: 50%;
+  background: var(--cobalto);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Cómo elegimos ---------- */
+.section-method { background: var(--superficie); }
+.method-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+}
+.method-list > div { padding: 1.25rem 0; border-top: 2px solid var(--tinta); }
+.method-list dt { font-size: var(--t-md); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+.method-list dd { color: var(--gris); margin: 0; line-height: 1.5; }
+
+/* ---------- Preguntas frecuentes ---------- */
+.section-faq { background: var(--fondo); }
+.faq-item:first-child { border-top: 1px solid var(--linea); }
+.faq-item { border-bottom: 1px solid var(--linea); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 0.25rem;
+  font-weight: 600;
+  font-size: var(--t-md);
+  letter-spacing: -0.015em;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "";
+  flex: none;
+  width: 0.65rem; height: 0.65rem;
+  margin-top: 0.45rem;
+  border-right: 2px solid var(--cobalto);
+  border-bottom: 2px solid var(--cobalto);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.faq-item[open] summary::after { transform: rotate(-135deg); margin-top: 0.7rem; }
+.faq-item p { color: var(--gris); max-width: 62ch; margin: 0 0.25rem 1.3rem; line-height: 1.6; }
+
+/* ---------- Pie ampliado ---------- */
+.footer-title { font-size: var(--t-sm); font-weight: 700; color: var(--tinta); margin-bottom: 0.75rem; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; }
+.footer-col li + li { margin-top: 0.45rem; }
+.footer-col a, .footer-col button {
+  color: var(--gris);
+  text-decoration: none;
+  font-size: var(--t-sm);
+  background: none; border: 0; padding: 0;
+}
+.footer-col a:hover, .footer-col button:hover { color: var(--tinta); text-decoration: underline; }
+.footer-contact { font-size: var(--t-sm); }
+.footer-contact a { color: var(--tinta); font-weight: 600; }
+
+@media (max-width: 767.98px) {
+  .method-list { grid-template-columns: 1fr; }
+  .measure-figure { padding: 1rem 0.75rem 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item summary::after { transition: none; }
+}
+
+/* Las filas g-5 de Bootstrap se salen del contenedor en móvil */
+@media (max-width: 991.98px) {
+  .row.g-5 { --bs-gutter-x: 1.5rem; }
+}
