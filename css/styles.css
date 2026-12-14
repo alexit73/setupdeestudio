@@ -681,3 +681,45 @@ a { text-underline-offset: 0.22em; }
   .split-legend { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .split-seg { transition: none; } }
+
+/* ---------- Tarjeta de cabecera en páginas interiores ---------- */
+.pick-card {
+  background: var(--superficie);
+  border-radius: var(--r-panel);
+  padding: 1.5rem 1.6rem;
+  box-shadow: 0 1px 0 var(--linea);
+}
+.pick-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+.pick-label { font-size: var(--t-sm); font-weight: 600; color: var(--cobalto-osc); }
+.pick-icon {
+  width: 2.4rem; height: 2.4rem; padding: 0.45rem;
+  border-radius: 50%; background: var(--fondo);
+  fill: none; stroke: var(--tinta); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.pick-name { font-size: var(--t-lg); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.4rem; }
+.pick-why { color: var(--gris); font-size: var(--t-sm); margin-bottom: 1rem; line-height: 1.5; }
+.pick-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--linea); }
+.pick-price { font-size: var(--t-md); font-weight: 700; font-variant-numeric: tabular-nums; }
+.pick-rate { font-size: var(--t-sm); color: var(--gris); }
+.facts > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--linea); font-size: var(--t-sm); }
+.facts dt { font-weight: 400; color: var(--gris); }
+.facts dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* ---------- Barra lateral ---------- */
+.aside-sticky { display: grid; gap: 1.25rem; }
+@media (min-width: 992px) { .aside-sticky { position: sticky; top: 2rem; } }
+.toc { border-left: 2px solid var(--linea); padding: 0.25rem 0 0.25rem 1.1rem; }
+.toc-title { font-size: var(--t-sm); font-weight: 700; margin-bottom: 0.6rem; }
+.toc li + li { margin-top: 0.45rem; }
+.toc a { color: var(--gris); text-decoration: none; font-size: var(--t-sm); line-height: 1.4; display: block; }
+.toc a:hover { color: var(--cobalto); }
+.prose h2[id] { scroll-margin-top: 1.5rem; }
+@media (max-width: 991.98px) { .aside-col .toc { display: none; } }
+.toc-sub { margin: 0.45rem 0 0.2rem 0.8rem; }
+.toc-sub li + li { margin-top: 0.35rem; }
+.toc-sub a { font-size: 0.8125rem; }
+.prose h3[id] { scroll-margin-top: 1.5rem; }
+.table-responsive { position: relative; } /* contiene el texto oculto de las cabeceras */
+.page-head .pick-card p { max-width: none; }
+.page-head .pick-name { color: var(--tinta); font-size: var(--t-lg); line-height: 1.1; margin: 0 0 0.4rem; }
+.page-head .pick-why { font-size: var(--t-sm); line-height: 1.5; margin: 0 0 1rem; }

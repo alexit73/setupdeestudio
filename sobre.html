@@ -34,6 +34,7 @@
         <li><a href="index.html#configurador">Configurador</a></li>
         <li><a href="index.html#categorias">Comparativas</a></li>
         <li><a href="index.html#guias">Guías</a></li>
+        <li><a href="index.html#preguntas">Dudas</a></li>
       </ul>
     </nav>
   </header>
@@ -41,6 +42,8 @@
   <main>
     <div class="page-head">
       <div class="container">
+        <div class="row g-5 align-items-end">
+          <div class="col-lg-8">
         <nav aria-label="Ruta de navegación">
           <ol class="breadcrumb mb-3">
             <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
@@ -49,21 +52,31 @@
         </nav>
         <h1>Quién hace setup de estudio</h1>
         <p>Una web hecha por un estudiante, para estudiantes con poco sitio y poco presupuesto.</p>
+          </div>
+          <div class="col-lg-4">
+            <div class="pick-card">
+              <div class="pick-top"><span class="pick-label">El proyecto</span></div>
+              <dl class="facts mb-0"><div><dt>Autor</dt><dd>Alejandro Gracia</dd></div><div><dt>Centro</dt><dd>CPIFP Bajo Aragón</dd></div><div><dt>Publicada</dt><dd>10 dic 2026</dd></div><div><dt>Contacto</dt><dd><a href="mailto:alejandrogafiliado@gmail.com">correo</a></dd></div></dl>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="page-body">
     <div class="container py-5">
+      <div class="row g-5">
+      <div class="col-lg-8">
       <div class="prose">
-        <h2 class="mt-0">Sobre mí</h2>
+        <h2 class="mt-0" id="sobre-mi">Sobre mí</h2>
         <p>Me llamo Alejandro Gracia y estudio primer curso de Desarrollo de Aplicaciones Web en el CPIFP Bajo Aragón, en Alcañiz (Teruel). Esta web empezó como proyecto de la asignatura de Diseño de Interfaces: crear una web de nicho real, publicarla y medir con datos cómo funciona.</p>
         <p>Paso muchas horas delante del escritorio programando, así que el tema me toca de cerca.</p>
 
-        <h2>Por qué esta web</h2>
+        <h2 id="por-que-esta-web">Por qué esta web</h2>
         <p>Casi todas las comparativas de escritorios y sillas piensan en salas grandes, setups gaming o presupuestos altos. Pocas responden a lo que de verdad pregunta un estudiante: qué me cabe en un hueco de 90 cm y qué compro con 300 €.</p>
         <p>Por eso la web gira alrededor de un <a href="index.html#configurador">configurador</a>: le dices tu presupuesto y tu hueco, y te dibuja el escritorio a escala con la lista de compra.</p>
 
-        <h2>Cómo elijo los productos</h2>
+        <h2 id="como-elijo-los-productos">Cómo elijo los productos</h2>
         <ul>
           <li>Al menos 80 opiniones y una nota de 4 sobre 5 o más.</li>
           <li>Medidas que encajen en un dormitorio de estudiante.</li>
@@ -73,14 +86,36 @@
         </ul>
         <p>No pruebo cada producto en persona: comparo fichas técnicas, medidas y miles de opiniones de compradores. Cuando sí he usado algo, lo digo.</p>
 
-        <h2>Cómo se financia</h2>
+        <h2 id="como-se-financia">Cómo se financia</h2>
         <p>La web participa en el Programa de Afiliados de Amazon. Si compras desde un enlace, Amazon me paga una pequeña comisión y tú pagas lo mismo. Ninguna marca paga por aparecer, y la comisión no decide qué producto recomiendo. Tienes todos los detalles en el <a href="legal.html#afiliados">aviso legal</a>.</p>
 
-        <h2>Cómo está hecha</h2>
+        <h2 id="como-esta-hecha">Cómo está hecha</h2>
         <p>Es una web estática escrita a mano con HTML, Bootstrap, CSS y JavaScript, sin plantillas. El plano del configurador es un SVG que se dibuja con JavaScript a escala real: una unidad, un centímetro. Está alojada en GitHub Pages.</p>
 
-        <h2>Contacto</h2>
+        <h2 id="contacto">Contacto</h2>
         <p>Si ves un precio que ha cambiado, un enlace roto o tienes una duda sobre tu escritorio, escríbeme a <a href="mailto:alejandrogafiliado@gmail.com">alejandrogafiliado@gmail.com</a>.</p>
+      </div>
+      </div>
+      <aside class="col-lg-4 aside-col">
+        <div class="aside-sticky">
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">En esta página</p>
+            <ol class="list-unstyled mb-0">
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#por-que-esta-web">Por qué esta web</a></li>
+            <li><a href="#como-elijo-los-productos">Cómo elijo los productos</a></li>
+            <li><a href="#como-se-financia">Cómo se financia</a></li>
+            <li><a href="#como-esta-hecha">Cómo está hecha</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            </ol>
+          </nav>
+          <div class="cta-card">
+            <p class="cta-title">Calcula tu escritorio</p>
+            <p>Dinos tu hueco y tu presupuesto, y te dibujamos el escritorio a escala con la lista de compra.</p>
+            <a class="btn btn-posit" href="index.html#configurador">Abrir el configurador</a>
+          </div>
+        </div>
+      </aside>
       </div>
     </div>
     </div>
