@@ -81,7 +81,7 @@
       <p id="cookieTitle" class="cookie-title">Cookies</p>
       <p id="cookieText" class="cookie-text">
         Usamos cookies de Google Analytics y Microsoft Clarity para saber cómo se usa la web y mejorarla.
-        Solo se activan si las aceptas. <a href="legal.html#cookies">Más información</a>
+        Solo se activan si las aceptas. <a href="legal.html#cookies">Ver la política de cookies</a>
       </p>
       <div class="cookie-actions">
         <button type="button" class="cookie-btn" data-choice="rechazadas">Rechazar</button>
