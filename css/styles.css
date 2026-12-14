@@ -85,6 +85,10 @@ a { text-underline-offset: 0.22em; }
   border-radius: var(--r-ctrl);
 }
 .nav-links a:hover { background: var(--superficie); }
+@media (max-width: 575.98px) {
+  .nav-links { width: 100%; margin-top: 0.5rem !important; margin-left: -0.6rem; }
+  .nav-links a { padding: 0.4rem 0.6rem; font-size: 0.95rem; }
+}
 
 /* ---------- Hero / configurador ---------- */
 .hero { padding: 2.5rem 0 5rem; }
@@ -466,3 +470,15 @@ a { text-underline-offset: 0.22em; }
 /* Tablas de comparativa: que precios, medidas y botones no se partan */
 .spec-table td:nth-child(n+3),
 .spec-table .btn { white-space: nowrap; }
+
+/* ---------- Guías relacionadas ---------- */
+.related {
+  margin-top: 3rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-item);
+}
+.related h2 { font-size: var(--t-md); margin: 0 0 0.75rem; }
+.related li + li { margin-top: 0.5rem; }
+.related a { color: var(--cobalto); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
