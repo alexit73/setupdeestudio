@@ -748,3 +748,110 @@ a { text-underline-offset: 0.22em; }
   .product-fig { grid-template-columns: 1fr; padding: 1rem; }
   .product-art { max-width: 11rem; margin: 0 auto; }
 }
+
+/* =========================================================
+   TEMA CON COLOR (15 dic 2026)
+   Bandas de color por sección: azul en cabecera, ámbar en
+   comparativas, madera en guías y azul claro en dudas.
+   ========================================================= */
+:root {
+  --azul-fondo: #2F5BFF;
+  --azul-claro: #E9EEFF;
+  --ambar-claro: #FFF1D6;
+  --madera-claro: #F2E4D2;
+}
+
+/* Cabecera y portada en azul */
+.site-header { background: var(--azul-fondo); }
+.site-header .brand { color: #fff; }
+.site-header .brand-dot { color: var(--ambar); }
+.site-header .nav-links a { color: #fff; }
+.site-header .nav-links a:hover { background: rgba(255,255,255,.14); }
+.site-header :focus-visible,
+.hero :focus-visible,
+.page-head :focus-visible { outline-color: var(--ambar); }
+
+.hero { background: var(--azul-fondo); color: #fff; padding-bottom: 6rem; }
+.hero-title { color: #fff; font-size: clamp(2.6rem, 5.6vw, 4.4rem); }
+.hero-lead { color: rgba(255,255,255,.86); }
+.hero .room { background: #F4F5F2; }
+.hero .config, .hero .split, .hero .shopping { box-shadow: 0 18px 40px -24px rgba(16, 28, 90, .55); }
+
+/* Títulos de sección más grandes */
+.section-title { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+
+/* Comparativas sobre ámbar claro, filas como tarjetas */
+#categorias { background: var(--ambar-claro); }
+#categorias .section-lead { color: #6B5A3E; }
+#categorias .cat-list { border-top: 0; display: grid; gap: 0.75rem; }
+#categorias .cat {
+  background: var(--superficie);
+  border: 0;
+  border-radius: var(--r-item);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  box-shadow: 0 1px 0 rgba(107, 90, 62, .12);
+  transition: transform .2s, box-shadow .2s;
+}
+#categorias .cat:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(107, 90, 62, .5); background: var(--superficie); }
+#categorias .cat-icon {
+  width: 2.6rem; height: 2.6rem; padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--ambar);
+  color: var(--tinta);
+}
+
+/* Medidas: blanco con las cifras en azul */
+.section-measures { padding-top: 5.5rem; }
+
+/* Guías sobre madera */
+.section-guides { background: var(--madera-claro); padding-top: 5.5rem; }
+
+/* Cómo elegimos: líneas en azul */
+.method-list > div { border-top: 3px solid var(--cobalto); }
+
+/* Dudas sobre azul claro */
+.section-faq { background: var(--azul-claro); }
+.faq-item { border-color: #C9D4FF !important; }
+
+/* Pie oscuro */
+.site-footer { background: var(--tinta); border-top: 0; color: #C9CFDA; }
+.site-footer .brand { color: #fff; }
+.site-footer .brand-dot { color: var(--ambar); }
+.site-footer .footer-note { color: #AEB5C2; }
+.site-footer .footer-title { color: #fff; }
+.site-footer .footer-col a, .site-footer .footer-col button { color: #C9CFDA; }
+.site-footer .footer-col a:hover, .site-footer .footer-col button:hover { color: #fff; }
+.site-footer .footer-contact a { color: var(--ambar); }
+.site-footer :focus-visible { outline-color: var(--ambar); }
+
+/* Páginas interiores: cabecera azul */
+main:has(> .page-head) { background: var(--azul-fondo); }
+.page-head { background: var(--azul-fondo); color: #fff; padding-bottom: 3.5rem; }
+.page-head h1 { color: #fff; }
+.page-head > .container > .row > div > p,
+.page-head > .container > p,
+.page-head .col-lg-8 > p { color: rgba(255,255,255,.86); }
+.page-head .breadcrumb a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.page-head .breadcrumb-item.active { color: rgba(255,255,255,.75); }
+.page-head .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,.55); }
+.page-head .pick-card { box-shadow: 0 18px 40px -24px rgba(16, 28, 90, .6); }
+
+/* Detalle de color en los títulos de los textos */
+.prose h2:not(.mt-0)::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ambar);
+  margin-bottom: 0.9rem;
+}
+.related h2::before { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #categorias .cat { transition: none; }
+  #categorias .cat:hover { transform: none; }
+}
+.hero .config, .hero .shopping, .hero .split, .hero .room { color: var(--tinta); }
+.page-head .pick-card { color: var(--tinta); }
