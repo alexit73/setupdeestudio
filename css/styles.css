@@ -1126,3 +1126,12 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; }
   html { scroll-padding-top: 5.5rem; }
   .prose h2[id], .prose h3[id] { scroll-margin-top: 5.5rem; }
 }
+
+/* Figuras dentro de las guías */
+.guide-fig { background: var(--plano); border: 2px solid var(--plano-linea); border-radius: var(--r-panel); padding: 1.25rem; margin: 1.25rem 0 1.5rem; }
+.guide-fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.guide-svg { display: block; width: 100%; height: auto; }
+.guide-fig-cap { font-size: var(--t-sm); font-weight: 700; text-align: center; margin: .4rem 0 0; }
+.guide-fig figcaption { font-size: var(--t-sm); color: var(--gris); margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--plano-linea); }
+@media (max-width: 575.98px) { .guide-fig-row { grid-template-columns: 1fr; } }
+.guide-foot span, .btn-outline-pill { white-space: nowrap; }
