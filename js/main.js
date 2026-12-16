@@ -346,7 +346,7 @@
     if (shareMsg) shareMsg.textContent = '';
 
     const spare = gap - desk.w;
-    const fit = spare === 0 ? 'encaja justo' : `te sobran ${spare} cm`;
+    const fit = spare === 0 ? 'encaja justo' : spare > 0 ? `te sobran ${spare} cm` : `no cabe: le faltan ${-spare} cm`;
     const money = total <= budget ? `y te quedan unos ${budget - total} € de margen` : `y te pasas unos ${total - budget} €`;
     caption.textContent = `Mesa de ${desk.w} × ${desk.d} cm en un hueco de ${gap} cm: ${fit}, ${money}.`;
   }
