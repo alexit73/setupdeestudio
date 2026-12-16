@@ -1147,3 +1147,9 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; }
   .aside-sticky { position: static; }
   .aside-col .cta-card { position: static; }
 }
+
+/* Logo */
+.brand { display: inline-flex; align-items: center; line-height: 0; }
+.brand-logo { display: block; height: 2.6rem; width: auto; }
+.brand-logo-foot { height: 2.3rem; }
+@media (max-width: 575.98px) { .brand-logo { height: 2.2rem; } }

@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1C2230"/>
-  <circle cx="44" cy="22" r="13" fill="#FFB547" opacity="0.25"/>
-  <rect x="10" y="30" width="44" height="22" rx="4" fill="#D8B48B"/>
-  <rect x="20" y="34" width="24" height="5" rx="2" fill="#1C2230"/>
-  <rect x="24" y="43" width="16" height="4" rx="1.5" fill="#F4F5F2"/>
-  <circle cx="44" cy="22" r="5" fill="#FFB547"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Setup de Estudio</title><rect width="64" height="64" rx="14" fill="#1C1917"/><g transform="translate(1 0)"><rect x="12" y="45" width="36" height="8" rx="4" fill="#FFB547"/><circle cx="34" cy="14.5" r="5" fill="#FAF7F2"/><path d="M34 14.5 54 17.5V30" fill="none" stroke="#FAF7F2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.45 15.11L30.55 13.89L14.94 30.43L46.46 35.99Z" fill="#FAF7F2" stroke="#FAF7F2" stroke-width="4" stroke-linejoin="round"/></g></svg>
