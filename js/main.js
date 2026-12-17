@@ -11,7 +11,8 @@
   const spaceOut = document.getElementById('spaceOut');
   const coding = document.getElementById('coding');
   const planSvg = document.getElementById('planSvg');
-  let svg = planSvg;   // drawPlan dibuja en este SVG (el carrusel lo cambia un momento)
+  const isoSvg = document.getElementById('isoSvg');
+  const svg = planSvg;   // drawPlan dibuja en este SVG
   const caption = document.getElementById('planCaption');
   const list = document.getElementById('shoppingList');
   const totalEl = document.getElementById('total');
@@ -95,8 +96,6 @@
   const CAT_LABEL = { chair: 'silla', screen: 'pantalla', input: 'teclado', lamp: 'flexo' };
   const isMech = (it) => it.name.includes('mecánico');
   let overrides = {};   // productos que el usuario ha cambiado a mano
-  let state3d = null;   // lo que dibuja la vista 3D
-  let scene3d = null;   // la vista 3D, cuando ya se ha cargado
 
   function track(name, params) {
     if (window.gtag) window.gtag('event', name, params);
@@ -179,7 +178,7 @@
     svg.append(el('rect', { x: 0, y: dy - 3, width: VB_W, height: 3, rx: 1.5, class: 'p-wall' }));
 
     // Mesa
-    svg.append(el('rect', { x: dx, y: dy, width: desk.w, height: desk.d, rx: 1.5, class: 'p-desk', filter: 'url(#soft)' }));
+    svg.append(el('rect', { x: dx, y: dy, width: desk.w, height: desk.d, rx: 1.5, class: 'p-desk', fill: 'url(#wood)', filter: 'url(#soft)' }));
 
     // Luz del flexo (recortada a la mesa)
     const clip = el('clipPath', { id: 'deskClip' });
@@ -254,6 +253,200 @@
     );
 
     svg.setAttribute('viewBox', `0 0 ${VB_W} ${dy + gapH + 2}`);
+  }
+
+  // ---------- Vista en perspectiva (isométrica, SVG) ----------
+  // Mismo escritorio que el plano, dibujado en perspectiva. 1 unidad = 1 cm.
+  // x hacia la derecha, y hacia arriba, z desde la pared hacia ti.
+  const ISO_C = Math.cos(Math.PI / 6);
+  const T = 75;   // altura del tablero
+  const isoP = (x, y, z) => [(x - z) * ISO_C, (x + z) * 0.5 - y];
+  const pts = (list) => list.map(([x, y, z]) => isoP(x, y, z).map((n) => n.toFixed(1)).join(',')).join(' ');
+  function shade(hex, f) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(v * f))));
+    return `rgb(${c.join(',')})`;
+  }
+  const poly = (list, fill, extra = '') => `<polygon points="${pts(list)}" fill="${fill}"${extra}/>`;
+  const EDGE = ' stroke="rgba(28,25,23,.16)" stroke-width="0.35" stroke-linejoin="round"';
+  // Caja: dibuja las tres caras que se ven (arriba, delante y derecha)
+  function isoBox(x0, x1, y0, y1, z0, z1, c, edge = true) {
+    const e = edge ? EDGE : '';
+    return poly([[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], shade(c, 0.78), e)
+      + poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], shade(c, 0.9), e)
+      + poly([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], c, e);
+  }
+  const floorRect = (x0, x1, z0, z1, c) => poly([[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]], c);
+  const faceZ = (x0, x1, y0, y1, z, c) => poly([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], c);
+  function isoTag(x, y, z, text) {
+    const [a, b] = isoP(x, y, z);
+    const w = text.length * 3.1 + 9;
+    return `<g class="iso-tag"><rect x="${(a - w / 2).toFixed(1)}" y="${(b - 5).toFixed(1)}" width="${w.toFixed(1)}" height="10" rx="5"/><text x="${a.toFixed(1)}" y="${(b + 1.9).toFixed(1)}" text-anchor="middle">${text}</text></g>`;
+  }
+  // Contenido de la pantalla: apuntes o código
+  function screenContent(x0, x1, y0, y1, z, coding) {
+    const w = x1 - x0, h = y1 - y0;
+    let s = faceZ(x0, x1, y0, y1, z, coding ? '#16202B' : '#F4F1EC');
+    if (coding) {
+      const cols = ['#5EEAD4', '#FBBF24', '#93C5FD', '#F9A8D4'];
+      for (let i = 0; i < 9; i++) {
+        const ind = [0, 1, 2, 2, 1, 2, 1, 0, 1][i] * w * 0.06;
+        const len = w * (0.25 + ((i * 7) % 5) * 0.07);
+        const yy = y1 - h * 0.12 - i * h * 0.095;
+        s += faceZ(x0 + w * 0.06 + ind, Math.min(x1 - 1, x0 + w * 0.06 + ind + len), yy - h * 0.035, yy, z + 0.05, cols[i % 4]);
+      }
+    } else {
+      s += faceZ(x0 + w * 0.05, x0 + w * 0.38, y1 - h * 0.16, y1 - h * 0.09, z + 0.05, '#1C1917');
+      s += faceZ(x0 + w * 0.05, x0 + w * 0.22, y1 - h * 0.23, y1 - h * 0.2, z + 0.05, '#B45309');
+      for (let i = 0; i < 6; i++) {
+        const yy = y1 - h * 0.32 - i * h * 0.1;
+        s += faceZ(x0 + w * 0.05, x0 + w * (0.4 - (i % 3) * 0.04), yy - h * 0.03, yy, z + 0.05, '#A8A29E');
+      }
+      s += faceZ(x0 + w * 0.5, x0 + w * 0.95, y0 + h * 0.3, y1 - h * 0.1, z + 0.05, '#D5ECE8');
+      [0.45, 0.75, 0.95, 0.6].forEach((f, i) => {
+        const bx = x0 + w * (0.55 + i * 0.1);
+        s += faceZ(bx, bx + w * 0.06, y0 + h * 0.36, y0 + h * (0.36 + 0.42 * f), z + 0.1, '#0F766E');
+      });
+    }
+    return s;
+  }
+
+  function drawIso(target, gap, desk, kit, isCoding, uid = '') {
+    const W = desk.w, D = desk.d;
+    const kind = W === 70 ? 'pared' : desk.name.includes('elevable') ? 'elevable' : 'patas';
+    const screen = kit.screen;
+    const isBar = kit.lamp === kits[800].lamp;
+    const mech = kit.mech;
+    const tier = [300, 500, 800][ALT.chair.indexOf(kit.chair)] || 500;
+    const zone = D + 80;
+    const chairZ = D + 36;
+    const o = [];
+
+    // Habitación: pared del fondo, pared izquierda y suelo
+    o.push(poly([[-300, 0, 0], [300, 0, 0], [300, 200, 0], [-300, 200, 0]], '#F4EEE4'));
+    o.push(poly([[-gap / 2 - 40, 0, 0], [-gap / 2 - 40, 0, 260], [-gap / 2 - 40, 200, 260], [-gap / 2 - 40, 200, 0]], '#EAE2D4'));
+    o.push(floorRect(-gap / 2 - 40, 300, 0, 300, '#E6DCCB'));
+    // Hueco marcado con cinta en el suelo y en la pared
+    o.push(floorRect(-gap / 2, gap / 2, 0, zone, '#D5ECE8'));
+    for (const sx of [-1, 1]) {
+      o.push(floorRect(sx * gap / 2 - 0.8, sx * gap / 2 + 0.8, 0, zone, '#0F766E'));
+      o.push(faceZ(sx * gap / 2 - 0.8, sx * gap / 2 + 0.8, 0, 135, 0.2, '#0F766E'));
+    }
+    // Sombras suaves
+    const sh = (x, z, rx, ry, a) => { const [cx, cy] = isoP(x, 0, z); return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${rx}" ry="${ry}" fill="rgba(28,25,23,${a})"/>`; };
+    o.push(sh(0, D / 2, W * 0.95, D * 0.9, 0.09), sh(0, chairZ, 34, 18, 0.12));
+
+    // Mesa
+    const leg = '#2B2724';
+    if (kind === 'pared') {
+      o.push(isoBox(-W / 2, W / 2, T - 9, T - 3, 0, 2, '#C9A276'));
+      for (const x of [-W / 2 + 5, W / 2 - 7]) {
+        o.push(poly([[x, T - 30, 0.5], [x + 2, T - 30, 0.5], [x + 2, T - 3, D * 0.75], [x, T - 3, D * 0.75]], leg));
+      }
+    } else if (kind === 'elevable') {
+      for (const x of [-W / 2 + 7, W / 2 - 14]) {
+        o.push(isoBox(x - 1, x + 8, 0, 3, 4, D - 4, leg));
+        o.push(isoBox(x, x + 7, 3, T - 3, D / 2 - 3, D / 2 + 3, leg));
+      }
+      o.push(isoBox(-W / 2 + 14, W / 2 - 14, T - 8, T - 3, D / 2 - 2, D / 2 + 1, leg));
+    } else {
+      for (const x of [-W / 2 + 1, W / 2 - 4.5]) o.push(isoBox(x, x + 3.5, 0, T - 3, 1, 4.5, leg));
+      o.push(isoBox(-W / 2 + 4, W / 2 - 4, T - 8, T - 3, 2, 4, leg));
+      for (const x of [-W / 2 + 1, W / 2 - 4.5]) o.push(isoBox(x, x + 3.5, 0, T - 3, D - 4.5, D - 1, leg));
+    }
+    o.push(isoBox(-W / 2, W / 2, T - 3, T, 0, D, '#D8B48B'));
+    if (kind === 'elevable') o.push(isoBox(W / 2 - 14, W / 2 - 8, T - 4.5, T - 3, D - 1, D + 1.5, '#1C1917'));
+
+    // Luz del flexo sobre el tablero
+    const lightAt = isBar ? isoP(0, T, D * 0.45) : isoP(-W / 2 + 18, T, D * 0.5);
+    o.push(`<radialGradient id="isoLuz${uid}" gradientUnits="userSpaceOnUse" cx="${lightAt[0].toFixed(1)}" cy="${lightAt[1].toFixed(1)}" r="${isBar ? 58 : 42}"><stop offset="0" stop-color="#FFD27A" stop-opacity=".8"/><stop offset=".55" stop-color="#FFC45E" stop-opacity=".28"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>`);
+    o.push(poly([[-W / 2, T, 0], [W / 2, T, 0], [W / 2, T, D], [-W / 2, T, D]], `url(#isoLuz${uid})`));
+
+    // Flexo
+    const lx = -W / 2 + 6;
+    o.push(isoBox(lx - 3, lx + 3, T - 7, T + 1, 1, 7, leg));
+    if (isBar) {
+      o.push(isoBox(lx - 0.8, lx + 0.8, T, T + 52, 3, 4.6, leg));
+      o.push(isoBox(lx, 2, T + 50, T + 52, 3, 4.6, leg));
+      o.push(isoBox(-25, 25, T + 49, T + 52, 5, 10, '#1C1917'));
+    } else {
+      o.push(isoBox(lx - 0.8, lx + 0.8, T, T + 44, 3, 4.6, leg));
+      o.push(isoBox(lx - 0.8, lx + 0.8, T + 42, T + 44, 3, 18, leg));
+      o.push(isoBox(lx - 5, lx + 5, T + 35, T + 44, 15, 25, leg));
+    }
+
+    // Pantalla
+    if (screen.type === 'monitor') {
+      const mw = screen.size, mh = mw * 0.58, zm = Math.min(10, D * 0.22), lift = 12;
+      o.push(isoBox(-11, 11, T, T + 1.2, zm - 4, zm + 10, '#1C1917'));
+      o.push(isoBox(-2, 2, T, T + lift + 2, zm - 1, zm + 1.5, '#1C1917'));
+      o.push(isoBox(-mw / 2, mw / 2, T + lift, T + lift + mh, zm + 1.5, zm + 3.5, '#1C1917'));
+      o.push(screenContent(-mw / 2 + 1.3, mw / 2 - 1.3, T + lift + 1.3, T + lift + mh - 1.3, zm + 3.6, isCoding));
+    } else {
+      // Portátil sobre soporte de aluminio
+      const zb = Math.min(8, D * 0.2);
+      for (const x of [-12, 10]) o.push(poly([[x, T, zb + 22], [x + 2, T, zb + 22], [x + 2, T + 9, zb + 2], [x, T + 9, zb + 2]], '#B8BEC5'));
+      o.push(poly([[-16, T + 9, zb], [16, T + 9, zb], [16, T + 3, zb + 22], [-16, T + 3, zb + 22]], '#D6D9DD', EDGE));
+      o.push(poly([[-15, T + 9.6, zb + 2], [15, T + 9.6, zb + 2], [15, T + 5, zb + 15], [-15, T + 5, zb + 15]], '#ECEDEF'));
+      o.push(poly([[-16, T + 9, zb], [16, T + 9, zb], [16, T + 29, zb - 3], [-16, T + 29, zb - 3]], '#C9CDD2', EDGE));
+      o.push(poly([[-14.8, T + 10.3, zb + 0.1], [14.8, T + 10.3, zb + 0.1], [14.8, T + 27.8, zb - 2.5], [-14.8, T + 27.8, zb - 2.5]], isCoding ? '#16202B' : '#F4F1EC'));
+      const lineC = isCoding ? ['#5EEAD4', '#FBBF24', '#93C5FD'] : ['#1C1917', '#A8A29E', '#A8A29E'];
+      for (let i = 0; i < 5; i++) {
+        const yy = T + 25 - i * 3, zz = zb - 2.2 + i * 0.45, x1 = -13 + 10 + (i % 3) * 3;
+        o.push(poly([[-13, yy, zz], [x1, yy, zz], [x1, yy - 1, zz + 0.15], [-13, yy - 1, zz + 0.15]], lineC[i % 3]));
+      }
+    }
+
+    // Libros y teclado
+    if (W >= 80) {
+      o.push(isoBox(-W / 2 + 4, -W / 2 + 19, T, T + 2.2, D - 26, D - 5, '#B45309'));
+      o.push(isoBox(-W / 2 + 4.5, -W / 2 + 18.5, T + 2.2, T + 4.2, D - 25.5, D - 5.5, '#0F766E'));
+    }
+    const kw = mech ? 32 : 38, kx0 = -kw / 2 - 3, kz0 = D - 16;
+    const kc = mech ? '#2B2724' : '#ECEAE7', keyC = mech ? '#3F3A36' : '#FFFFFF';
+    o.push(isoBox(kx0, kx0 + kw, T, T + 1.6, kz0, kz0 + 12, kc));
+    const cols = Math.round(kw / 2.7);
+    const step = (kw - 2) / cols;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < cols; c++) {
+      const x = kx0 + 1 + c * step, z = kz0 + 1 + r * 2.6;
+      o.push(poly([[x + 0.2, T + 2, z + 0.2], [x + step - 0.2, T + 2, z + 0.2], [x + step - 0.2, T + 2, z + 2.3], [x + 0.2, T + 2, z + 2.3]], keyC));
+    }
+    o.push(isoBox(kx0 + kw + 4, kx0 + kw + 9, T, T + 2.2, kz0 + 3, kz0 + 11, mech ? '#2B2724' : '#ECEAE7'));
+    // Taza
+    o.push(isoBox(W / 2 - 11, W / 2 - 4, T, T + 9, D * 0.35, D * 0.35 + 7, '#FAF7F2'));
+    o.push(poly([[W / 2 - 10, T + 9.05, D * 0.35 + 1], [W / 2 - 5, T + 9.05, D * 0.35 + 1], [W / 2 - 5, T + 9.05, D * 0.35 + 6], [W / 2 - 10, T + 9.05, D * 0.35 + 6]], '#7C5A3A'));
+
+    // Silla (base, pistón, asiento, brazos y respaldo)
+    const spokes = [0, 72, 144, 216, 288].map((a) => a * Math.PI / 180)
+      .map((a) => [Math.sin(a) * 26, chairZ + Math.cos(a) * 26])
+      .sort((p, q) => (p[0] + p[1]) - (q[0] + q[1]));
+    for (const [ex, ez] of spokes) {
+      const [x0, x1] = [Math.min(0, ex), Math.max(0, ex)], [z0, z1] = [Math.min(chairZ, ez), Math.max(chairZ, ez)];
+      o.push(isoBox(x0 - 1.4, x1 + 1.4, 3, 6, z0 - 1.4, z1 + 1.4, '#2B2724'));
+      o.push(isoBox(ex - 2.4, ex + 2.4, 0, 4, ez - 2.4, ez + 2.4, '#1C1917'));
+    }
+    o.push(isoBox(-2, 2, 6, 42, chairZ - 2, chairZ + 2, '#2B2724'));
+    o.push(isoBox(-25, 25, 42, 50, chairZ - 24, chairZ + 22, '#292524'));
+    if (tier >= 800) for (const x of [-27, 23]) {
+      o.push(isoBox(x + 1, x + 3, 50, 62, chairZ + 2, chairZ + 5, '#2B2724'));
+      o.push(isoBox(x, x + 4, 62, 65, chairZ - 16, chairZ + 6, '#292524'));
+    }
+    o.push(isoBox(-23, 23, 50, 104, chairZ + 22, chairZ + 27, '#115E59'));
+    if (tier >= 500) o.push(isoBox(-15, 15, 106, 119, chairZ + 23, chairZ + 28, '#115E59'));
+
+    // Etiquetas
+    o.push(isoTag(-gap / 2, T + 62, 0, `${gap} cm de hueco`));
+    o.push(isoTag(W / 2, T + 2, D, `${W} × ${D} cm`));
+
+    // Encuadre: lo justo para ver el hueco, la mesa y la silla
+    const ext = [[-gap / 2, 0, zone], [gap / 2, 0, zone], [-gap / 2, 145, 0], [gap / 2, 145, 0], [-gap / 2 - 12, 0, 0], [gap / 2 + 10, 0, 0], [0, 0, chairZ + 34]].map(([x, y, z]) => isoP(x, y, z));
+    let minX = Math.min(...ext.map((p) => p[0])) - 8, maxX = Math.max(...ext.map((p) => p[0])) + 8;
+    let minY = Math.min(...ext.map((p) => p[1])) - 6, maxY = Math.max(...ext.map((p) => p[1])) + 6;
+    const ratio = 6 / 5;
+    let w = maxX - minX, h = maxY - minY;
+    if (w / h > ratio) { const nh = w / ratio; minY -= (nh - h) / 2; h = nh; } else { const nw = h * ratio; minX -= (nw - w) / 2; w = nw; }
+    target.setAttribute('viewBox', `${minX.toFixed(1)} ${minY.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+    target.innerHTML = `<rect x="${minX - 50}" y="${minY - 50}" width="${w + 100}" height="${h + 100}" fill="#F7F2EA"/>` + o.join('');
   }
 
   // ---------- Lista de compra ----------
@@ -382,6 +575,7 @@
 
     const planKit = { ...kit, ...chosen, screenCoding: null, mech: isMech(chosen.input) };
     drawPlan(gap, desk, planKit, isCoding);
+    if (isoSvg) drawIso(isoSvg, gap, desk, planKit, isCoding);
     const total = renderList(items, cats);
     if (listJumpTotal) listJumpTotal.textContent = `≈ ${total} €`;
 
@@ -395,15 +589,6 @@
     const money = total <= budget ? `y te quedan unos ${budget - total} € de margen` : `y te pasas unos ${total - budget} €`;
     caption.textContent = `Mesa de ${desk.w} × ${desk.d} cm en un hueco de ${gap} cm: ${fit}, ${money}.`;
 
-    state3d = {
-      gap, coding: isCoding, label: caption.textContent,
-      desk: { w: desk.w, d: desk.d, kind: desk.w === 70 ? 'pared' : desk.name.includes('elevable') ? 'elevable' : 'patas' },
-      screen: chosen.screen,
-      mech: isMech(chosen.input),
-      lampBar: chosen.lamp === kits[800].lamp,
-      tier: [300, 500, 800][ALT.chair.indexOf(chosen.chair)] || budget
-    };
-    if (scene3d) scene3d.update(state3d);
   }
 
   // ---------- Carrusel "Setups listos para copiar" ----------
@@ -414,28 +599,15 @@
       isCoding ? kit.inputCoding : kit.input, kit.lamp, ...kit.extras];
   }
 
-  // Los degradados y recortes llevan id: en cada plano del carrusel se renombran
-  // para que no choquen con los del configurador.
-  function uniqueIds(target, suffix) {
-    target.querySelectorAll('[id]').forEach((n) => { n.id = `${n.id}-${suffix}`; });
-    target.querySelectorAll('[fill^="url(#"], [filter^="url(#"], [clip-path^="url(#"]').forEach((n) => {
-      ['fill', 'filter', 'clip-path'].forEach((a) => {
-        const v = n.getAttribute(a);
-        if (v && v.startsWith('url(#')) n.setAttribute(a, v.replace(/\)$/, `-${suffix})`));
-      });
-    });
-  }
-
   function drawPresets() {
     document.querySelectorAll('.preset').forEach((card, i) => {
       const budget = Number(card.dataset.budget);
       const gap = Number(card.dataset.gap);
       const isCoding = card.dataset.coding === '1';
       const target = card.querySelector('.preset-plan');
-      svg = target;
-      drawPlan(gap, deskFor(gap, budget), kits[budget], isCoding);
-      svg = planSvg;
-      uniqueIds(target, `p${i}`);
+      const k = kits[budget];
+      const presetKit = { ...k, screen: (isCoding && k.screenCoding) || k.screen, mech: isCoding };
+      drawIso(target, gap, deskFor(gap, budget), presetKit, isCoding, `-p${i}`);
       const total = euros(itemsFor(budget, gap, isCoding).reduce((a, it) => a + mid(it.price), 0));
       card.querySelector('.preset-total').textContent = `≈ ${total} €`;
 
@@ -488,73 +660,28 @@
     listJump.addEventListener('click', () => track('ver_lista_movil', {}));
   }
 
-  // ---------- Vista 3D ----------
-  // La librería 3D pesa bastante, así que no se descarga al abrir la página:
-  // se carga con la primera interacción (mover el ratón, tocar, hacer scroll o
-  // usar el teclado). Hasta entonces, y si el navegador no tiene WebGL, se ve el plano.
-  const sceneBox = document.getElementById('scene3d');
+  // ---------- Perspectiva o plano ----------
   const viewToggle = document.getElementById('viewToggle');
-  const hasWebGL = (() => {
-    try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
-  })();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // En el móvil se empieza por el plano: el 3D solo se descarga si se pulsa "3D"
-  const finePointer = matchMedia('(pointer: fine)').matches;
-  let view = finePointer ? '3d' : 'plano';
-  try { const v = localStorage.getItem('vista'); if (v === '3d' || v === 'plano') view = v; } catch { /* sin almacenamiento */ }
-
+  let view = 'iso';
+  try { if (localStorage.getItem('vista') === 'plano') view = 'plano'; } catch { /* sin almacenamiento */ }
   function showView(v) {
     view = v;
+    isoSvg.style.display = v === 'iso' ? '' : 'none';
+    planSvg.style.display = v === 'plano' ? '' : 'none';
     viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
-    if (v === '3d' && !scene3d) { load3d(); return; }
-    const is3d = v === '3d' && scene3d;
-    sceneBox.hidden = !is3d;
-    planSvg.style.display = is3d ? 'none' : '';
-    if (is3d) scene3d.render();
   }
-
-  let loading = false;
-  function load3d(e) {
-    // Chrome lanza un "pointermove" falso al cargar, sin movimiento: no cuenta
-    if (e && e.type === 'pointermove' && !e.movementX && !e.movementY) return;
-    if (loading || !sceneBox || !hasWebGL) return;
-    loading = true;
-    EVENTS.forEach((e) => removeEventListener(e, load3d));
-    viewToggle.setAttribute('aria-busy', 'true');
-    // Mismo tamaño que el plano para que la página no salte al cambiar
-    const r = planSvg.getBoundingClientRect();
-    sceneBox.style.aspectRatio = `${Math.round(r.width)} / ${Math.round(r.height)}`;
-    import('./escena3d.js?v=3').then(({ createScene }) => {
-      viewToggle.removeAttribute('aria-busy');
-      sceneBox.hidden = view !== '3d';
-      if (view === '3d') planSvg.style.display = 'none';
-      scene3d = createScene(sceneBox, { interactive: finePointer, reducedMotion: reduced });
-      scene3d.update(state3d);
-      showView(view);
-    }).catch(() => {
-      loading = false;
-      viewToggle.removeAttribute('aria-busy');
-      view = 'plano';
-      sceneBox.hidden = true;
-      planSvg.style.display = '';
-      viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === 'plano')));
-    });
-  }
-  const EVENTS = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'];
-  if (sceneBox && hasWebGL) {
-    viewToggle.hidden = false;
-    viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-    if (view === '3d') EVENTS.forEach((e) => addEventListener(e, load3d, { passive: true }));
+  if (viewToggle && isoSvg) {
     viewToggle.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-view]');
       if (!b || b.dataset.view === view) return;
       showView(b.dataset.view);
       try { localStorage.setItem('vista', b.dataset.view); } catch { /* sin almacenamiento */ }
-      track('cambiar_vista', { vista: b.dataset.view });
+      track('cambiar_vista', { vista: b.dataset.view === 'iso' ? 'perspectiva' : 'plano' });
     });
   }
 
   readUrl();
   update();
+  if (viewToggle && isoSvg) showView(view);
   drawPresets();
 })();
