@@ -95,6 +95,8 @@
   const CAT_LABEL = { chair: 'silla', screen: 'pantalla', input: 'teclado', lamp: 'flexo' };
   const isMech = (it) => it.name.includes('mecánico');
   let overrides = {};   // productos que el usuario ha cambiado a mano
+  let state3d = null;   // lo que dibuja la vista 3D
+  let scene3d = null;   // la vista 3D, cuando ya se ha cargado
 
   function track(name, params) {
     if (window.gtag) window.gtag('event', name, params);
@@ -392,6 +394,16 @@
     const fit = spare === 0 ? 'encaja justo' : spare > 0 ? `te sobran ${spare} cm` : `no cabe: le faltan ${-spare} cm`;
     const money = total <= budget ? `y te quedan unos ${budget - total} € de margen` : `y te pasas unos ${total - budget} €`;
     caption.textContent = `Mesa de ${desk.w} × ${desk.d} cm en un hueco de ${gap} cm: ${fit}, ${money}.`;
+
+    state3d = {
+      gap, coding: isCoding, label: caption.textContent,
+      desk: { w: desk.w, d: desk.d, kind: desk.w === 70 ? 'pared' : desk.name.includes('elevable') ? 'elevable' : 'patas' },
+      screen: chosen.screen,
+      mech: isMech(chosen.input),
+      lampBar: chosen.lamp === kits[800].lamp,
+      tier: [300, 500, 800][ALT.chair.indexOf(chosen.chair)] || budget
+    };
+    if (scene3d) scene3d.update(state3d);
   }
 
   // ---------- Carrusel "Setups listos para copiar" ----------
@@ -474,6 +486,59 @@
     new IntersectionObserver(([e]) => { listIn = e.isIntersecting; sync(); }, { threshold: 0 })
       .observe(document.querySelector('.shopping') || list);
     listJump.addEventListener('click', () => track('ver_lista_movil', {}));
+  }
+
+  // ---------- Vista 3D ----------
+  // La librería 3D pesa bastante, así que no se descarga al abrir la página:
+  // se carga con la primera interacción (mover el ratón, tocar, hacer scroll o
+  // usar el teclado). Hasta entonces, y si el navegador no tiene WebGL, se ve el plano.
+  const sceneBox = document.getElementById('scene3d');
+  const viewToggle = document.getElementById('viewToggle');
+  const hasWebGL = (() => {
+    try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+  })();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let view = '3d';
+  try { if (localStorage.getItem('vista') === 'plano') view = 'plano'; } catch { /* sin almacenamiento */ }
+
+  function showView(v) {
+    view = v;
+    const is3d = v === '3d' && scene3d;
+    sceneBox.hidden = !is3d;
+    planSvg.style.display = is3d ? 'none' : '';
+    viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    if (is3d) scene3d.render();
+  }
+
+  let loading = false;
+  function load3d(e) {
+    // Chrome lanza un "pointermove" falso al cargar, sin movimiento: no cuenta
+    if (e && e.type === 'pointermove' && !e.movementX && !e.movementY) return;
+    if (loading || !sceneBox || !hasWebGL) return;
+    loading = true;
+    EVENTS.forEach((e) => removeEventListener(e, load3d));
+    // Mismo tamaño que el plano para que la página no salte al cambiar
+    const r = planSvg.getBoundingClientRect();
+    sceneBox.style.aspectRatio = `${Math.round(r.width)} / ${Math.round(r.height)}`;
+    import('./escena3d.js?v=1').then(({ createScene }) => {
+      sceneBox.hidden = view !== '3d';
+      if (view === '3d') planSvg.style.display = 'none';
+      scene3d = createScene(sceneBox, { interactive: matchMedia('(pointer: fine)').matches, reducedMotion: reduced });
+      scene3d.update(state3d);
+      viewToggle.hidden = false;
+      showView(view);
+    }).catch(() => { loading = false; sceneBox.hidden = true; planSvg.style.display = ''; });
+  }
+  const EVENTS = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'];
+  if (sceneBox && hasWebGL) {
+    EVENTS.forEach((e) => addEventListener(e, load3d, { passive: true }));
+    viewToggle.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-view]');
+      if (!b || b.dataset.view === view) return;
+      showView(b.dataset.view);
+      try { localStorage.setItem('vista', b.dataset.view); } catch { /* sin almacenamiento */ }
+      track('cambiar_vista', { vista: b.dataset.view });
+    });
   }
 
   readUrl();
