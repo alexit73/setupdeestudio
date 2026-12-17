@@ -1182,6 +1182,7 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; }
   gap: 1.5rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: .25rem;
   scroll-behavior: smooth;
   padding: .25rem .25rem 1rem;
   margin: 0 -.25rem;
