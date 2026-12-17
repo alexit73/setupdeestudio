@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/styles.css?v=11" rel="stylesheet">
+  <link href="css/styles.css?v=12" rel="stylesheet">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta montar un sitio de estudio completo?", "acceptedAnswer": {"@type": "Answer", "text": "Con mesa, silla, flexo, soporte para el portátil, teclado y ratón, desde unos 175 €. Añadiendo un monitor de 24 pulgadas, unos 270 €. Si ya tienes mesa y silla, con menos de 50 € mejoras mucho la postura."}}, {"@type": "Question", "name": "¿Qué medidas debe tener un escritorio para estudiar?", "acceptedAnswer": {"@type": "Answer", "text": "Para un portátil y apuntes, 80 × 50 cm como mínimo. El tamaño más cómodo es 100 × 50 cm. La altura estándar es de 73 a 76 cm. Si vas a poner monitor, busca al menos 50 cm de fondo."}}, {"@type": "Question", "name": "¿Merece la pena un monitor si estudio con portátil?", "acceptedAnswer": {"@type": "Answer", "text": "Si programas, haces trabajos largos o consultas apuntes mientras escribes, sí: ver dos cosas a la vez sin cambiar de ventana se nota cada día. Uno de 24 pulgadas Full HD es suficiente."}}, {"@type": "Question", "name": "¿Puedo montarlo si no puedo agujerear la pared?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Una mesa de patas, un flexo de pinza y una canaleta adhesiva no necesitan taladro. Solo la mesa plegable de pared hay que atornillarla."}}, {"@type": "Question", "name": "¿Ganáis dinero con los enlaces?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Somos afiliados de Amazon: si compras desde un enlace, Amazon nos paga una pequeña comisión. Tú pagas lo mismo, y la comisión no decide qué productos recomendamos."}}, {"@type": "Question", "name": "¿Cada cuánto se actualizan los precios?", "acceptedAnswer": {"@type": "Answer", "text": "Cada precio lleva la fecha en que se consultó y los revisamos una vez al mes. Los precios de Amazon cambian a menudo, así que el válido es siempre el que ves al entrar en el producto."}}]}
   </script>
@@ -140,6 +140,60 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+        <!-- SETUPS LISTOS -->
+    <section id="setups" class="section section-presets" aria-labelledby="setups-title">
+      <div class="container">
+        <div class="presets-head">
+          <div>
+            <h2 class="section-title" id="setups-title">Setups listos para copiar</h2>
+            <p class="section-lead mb-0">Cuatro ejemplos montados. Cárgalos en el configurador y ajústalos a tu hueco.</p>
+          </div>
+          <div class="presets-nav">
+            <button type="button" class="nav-btn" id="presetPrev" aria-controls="presetTrack" aria-label="Setup anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="nav-btn" id="presetNext" aria-controls="presetTrack" aria-label="Setup siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <ul class="preset-track list-unstyled" id="presetTrack" tabindex="0" aria-label="Setups de ejemplo">
+            <li class="preset" data-name="residencia" data-budget="300" data-gap="80" data-coding="0">
+              <div class="preset-art"><svg class="preset-plan" viewBox="0 0 180 128" role="img" aria-label="Plano del setup residencia"></svg></div>
+              <div class="preset-body">
+                <div class="preset-head"><h3>Residencia</h3><span class="preset-total">≈ 300 €</span></div>
+                <p class="preset-meta">300 € de presupuesto · hueco de 80 cm</p>
+                <p>Para un cuarto de residencia con hueco justo: mesa de 80 cm, silla con malla y flexo de pinza.</p>
+                <button type="button" class="btn btn-dark-pill preset-load">Cargar en el configurador</button>
+              </div>
+            </li>
+            <li class="preset" data-name="cuarto-pequeno" data-budget="500" data-gap="100" data-coding="0">
+              <div class="preset-art"><svg class="preset-plan" viewBox="0 0 180 128" role="img" aria-label="Plano del setup cuarto pequeño"></svg></div>
+              <div class="preset-body">
+                <div class="preset-head"><h3>Cuarto pequeño</h3><span class="preset-total">≈ 500 €</span></div>
+                <p class="preset-meta">500 € de presupuesto · hueco de 100 cm</p>
+                <p>El equilibrio: mesa de 100 × 50, monitor de 24" y silla con lumbar.</p>
+                <button type="button" class="btn btn-dark-pill preset-load">Cargar en el configurador</button>
+              </div>
+            </li>
+            <li class="preset" data-name="programar" data-budget="800" data-gap="120" data-coding="1">
+              <div class="preset-art"><svg class="preset-plan" viewBox="0 0 180 128" role="img" aria-label="Plano del setup para programar"></svg></div>
+              <div class="preset-body">
+                <div class="preset-head"><h3>Para programar</h3><span class="preset-total">≈ 800 €</span></div>
+                <p class="preset-meta">800 € de presupuesto · hueco de 120 cm · programación</p>
+                <p>Monitor con USB-C, teclado mecánico y la mesa elevable para cambiar de postura.</p>
+                <button type="button" class="btn btn-dark-pill preset-load">Cargar en el configurador</button>
+              </div>
+            </li>
+            <li class="preset" data-name="compacto-programar" data-budget="300" data-gap="90" data-coding="1">
+              <div class="preset-art"><svg class="preset-plan" viewBox="0 0 180 128" role="img" aria-label="Plano del setup programar en poco sitio"></svg></div>
+              <div class="preset-body">
+                <div class="preset-head"><h3>Programar en poco sitio</h3><span class="preset-total">≈ 300 €</span></div>
+                <p class="preset-meta">300 € de presupuesto · hueco de 90 cm · programación</p>
+                <p>Teclado mecánico y soporte para el portátil en un hueco de 90 cm.</p>
+                <button type="button" class="btn btn-dark-pill preset-load">Cargar en el configurador</button>
+              </div>
+            </li>
+        </ul>
       </div>
     </section>
 
@@ -431,7 +485,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js?v=12"></script>
+  <script src="js/main.js?v=13"></script>
   <script src="js/cookies.js"></script>
 </body>
 </html>

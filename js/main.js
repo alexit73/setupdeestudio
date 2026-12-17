@@ -10,7 +10,8 @@
   const space = document.getElementById('space');
   const spaceOut = document.getElementById('spaceOut');
   const coding = document.getElementById('coding');
-  const svg = document.getElementById('planSvg');
+  const planSvg = document.getElementById('planSvg');
+  let svg = planSvg;   // drawPlan dibuja en este SVG (el carrusel lo cambia un momento)
   const caption = document.getElementById('planCaption');
   const list = document.getElementById('shoppingList');
   const totalEl = document.getElementById('total');
@@ -351,7 +352,68 @@
     caption.textContent = `Mesa de ${desk.w} × ${desk.d} cm en un hueco de ${gap} cm: ${fit}, ${money}.`;
   }
 
+  // ---------- Carrusel "Setups listos para copiar" ----------
+  function itemsFor(budget, gap, isCoding) {
+    const kit = kits[budget];
+    const desk = deskFor(gap, budget);
+    return [desk, kit.chair, (isCoding && kit.screenCoding) || kit.screen,
+      isCoding ? kit.inputCoding : kit.input, kit.lamp, ...kit.extras];
+  }
+
+  // Los degradados y recortes llevan id: en cada plano del carrusel se renombran
+  // para que no choquen con los del configurador.
+  function uniqueIds(target, suffix) {
+    target.querySelectorAll('[id]').forEach((n) => { n.id = `${n.id}-${suffix}`; });
+    target.querySelectorAll('[fill^="url(#"], [filter^="url(#"], [clip-path^="url(#"]').forEach((n) => {
+      ['fill', 'filter', 'clip-path'].forEach((a) => {
+        const v = n.getAttribute(a);
+        if (v && v.startsWith('url(#')) n.setAttribute(a, v.replace(/\)$/, `-${suffix})`));
+      });
+    });
+  }
+
+  function drawPresets() {
+    document.querySelectorAll('.preset').forEach((card, i) => {
+      const budget = Number(card.dataset.budget);
+      const gap = Number(card.dataset.gap);
+      const isCoding = card.dataset.coding === '1';
+      const target = card.querySelector('.preset-plan');
+      svg = target;
+      drawPlan(gap, deskFor(gap, budget), kits[budget], isCoding);
+      svg = planSvg;
+      uniqueIds(target, `p${i}`);
+      const total = euros(itemsFor(budget, gap, isCoding).reduce((a, it) => a + mid(it.price), 0));
+      card.querySelector('.preset-total').textContent = `≈ ${total} €`;
+
+      card.querySelector('.preset-load').addEventListener('click', () => {
+        document.getElementById(`b${budget}`).checked = true;
+        space.value = String(gap);
+        coding.checked = isCoding;
+        update();
+        document.getElementById('configurador').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        if (window.gtag) window.gtag('event', 'cargar_setup', { setup: card.dataset.name });
+      });
+    });
+
+    // Flechas: desplazan una tarjeta
+    const track = document.getElementById('presetTrack');
+    if (!track) return;
+    const step = () => track.querySelector('.preset').getBoundingClientRect().width + 24;
+    const prev = document.getElementById('presetPrev');
+    const next = document.getElementById('presetNext');
+    const sync = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
+
   form.addEventListener('input', update);
   readUrl();
   update();
+  drawPresets();
 })();
