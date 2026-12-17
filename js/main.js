@@ -390,7 +390,7 @@
         space.value = String(gap);
         coding.checked = isCoding;
         update();
-        (document.querySelector('.studio-card') || document.getElementById('configurador')).scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        document.getElementById('configurador').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         if (window.gtag) window.gtag('event', 'cargar_setup', { setup: card.dataset.name });
       });
     });

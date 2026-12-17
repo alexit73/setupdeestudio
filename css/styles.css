@@ -1203,3 +1203,4 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; }
 }
 @media (prefers-reduced-motion: reduce) { .preset-track { scroll-behavior: auto; } }
 .item-link { align-self: end; height: auto; line-height: 1.3; }
+@media (max-width: 767.98px) { #configurador { scroll-margin-top: .75rem; } }
