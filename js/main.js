@@ -498,15 +498,18 @@
     try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
   })();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let view = '3d';
-  try { if (localStorage.getItem('vista') === 'plano') view = 'plano'; } catch { /* sin almacenamiento */ }
+  // En el móvil se empieza por el plano: el 3D solo se descarga si se pulsa "3D"
+  const finePointer = matchMedia('(pointer: fine)').matches;
+  let view = finePointer ? '3d' : 'plano';
+  try { const v = localStorage.getItem('vista'); if (v === '3d' || v === 'plano') view = v; } catch { /* sin almacenamiento */ }
 
   function showView(v) {
     view = v;
+    viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    if (v === '3d' && !scene3d) { load3d(); return; }
     const is3d = v === '3d' && scene3d;
     sceneBox.hidden = !is3d;
     planSvg.style.display = is3d ? 'none' : '';
-    viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
     if (is3d) scene3d.render();
   }
 
@@ -517,21 +520,31 @@
     if (loading || !sceneBox || !hasWebGL) return;
     loading = true;
     EVENTS.forEach((e) => removeEventListener(e, load3d));
+    viewToggle.setAttribute('aria-busy', 'true');
     // Mismo tamaño que el plano para que la página no salte al cambiar
     const r = planSvg.getBoundingClientRect();
     sceneBox.style.aspectRatio = `${Math.round(r.width)} / ${Math.round(r.height)}`;
-    import('./escena3d.js?v=1').then(({ createScene }) => {
+    import('./escena3d.js?v=2').then(({ createScene }) => {
+      viewToggle.removeAttribute('aria-busy');
       sceneBox.hidden = view !== '3d';
       if (view === '3d') planSvg.style.display = 'none';
-      scene3d = createScene(sceneBox, { interactive: matchMedia('(pointer: fine)').matches, reducedMotion: reduced });
+      scene3d = createScene(sceneBox, { interactive: finePointer, reducedMotion: reduced });
       scene3d.update(state3d);
-      viewToggle.hidden = false;
       showView(view);
-    }).catch(() => { loading = false; sceneBox.hidden = true; planSvg.style.display = ''; });
+    }).catch(() => {
+      loading = false;
+      viewToggle.removeAttribute('aria-busy');
+      view = 'plano';
+      sceneBox.hidden = true;
+      planSvg.style.display = '';
+      viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === 'plano')));
+    });
   }
   const EVENTS = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'];
   if (sceneBox && hasWebGL) {
-    EVENTS.forEach((e) => addEventListener(e, load3d, { passive: true }));
+    viewToggle.hidden = false;
+    viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    if (view === '3d') EVENTS.forEach((e) => addEventListener(e, load3d, { passive: true }));
     viewToggle.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-view]');
       if (!b || b.dataset.view === view) return;

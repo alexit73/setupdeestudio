@@ -40,7 +40,7 @@ const M = {
 };
 
 function box(w, h, d, m, r = 0) {
-  const g = r > 0 ? new RoundedBoxGeometry(w, h, d, 2, r) : new BoxGeometry(w, h, d);
+  const g = r > 0 ? new RoundedBoxGeometry(w, h, d, 1, r) : new BoxGeometry(w, h, d);
   const mesh = new Mesh(g, m);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
@@ -54,8 +54,21 @@ function cyl(rt, rb, h, m, seg = 20) {
 }
 function at(obj, x, y, z) { obj.position.set(x, y, z); return obj; }
 
-// Pantalla con "contenido": apuntes o código, dibujado en un canvas
+// Pantalla con "contenido": apuntes o código, dibujado en un canvas.
+// Solo hay dos y se reutilizan en cada cambio.
+const TEX = {};
 function screenTexture(coding) {
+  const k = coding ? 'code' : 'docs';
+  if (!TEX[k]) TEX[k] = drawScreen(coding);
+  return TEX[k];
+}
+const SCREEN_MAT = {};
+function screenMaterial(coding) {
+  const k = coding ? 'code' : 'docs';
+  if (!SCREEN_MAT[k]) SCREEN_MAT[k] = new MeshBasicMaterial({ map: screenTexture(coding), toneMapped: false });
+  return SCREEN_MAT[k];
+}
+function drawScreen(coding) {
   const cv = document.createElement('canvas');
   cv.width = 512; cv.height = 300;
   const g = cv.getContext('2d');
@@ -130,7 +143,7 @@ function buildMonitor(size, coding) {
   const h = size * 0.58;
   const lift = 12;
   g.add(at(box(size, h, 2.2, M.oscuro, 0.6), 0, DESK_TOP + lift + h / 2, 0));
-  const face = new Mesh(new PlaneGeometry(size - 2.4, h - 2.8), new MeshBasicMaterial({ map: screenTexture(coding), toneMapped: false }));
+  const face = new Mesh(new PlaneGeometry(size - 2.4, h - 2.8), screenMaterial(coding));
   g.add(at(face, 0, DESK_TOP + lift + h / 2 + 0.4, 1.15));
   g.add(at(box(4, lift + 4, 2.5, M.oscuro, 0.5), 0, DESK_TOP + (lift + 4) / 2, -2.2));
   g.add(at(box(22, 1.2, 16, M.oscuro, 0.5), 0, DESK_TOP + 0.6, -1));
@@ -154,7 +167,7 @@ function buildLaptopOnStand(coding) {
   lid.position.set(0, 2.4, -11);
   lid.rotation.x = 0.42 + 0.12;
   lid.add(at(box(32, 21, 0.8, M.aluminio, 0.3), 0, 10.5, 0));
-  const face = new Mesh(new PlaneGeometry(29.5, 18.5), new MeshBasicMaterial({ map: screenTexture(coding), toneMapped: false }));
+  const face = new Mesh(new PlaneGeometry(29.5, 18.5), screenMaterial(coding));
   lid.add(at(face, 0, 10.7, 0.45));
   tilt.add(lid);
   g.add(tilt);
@@ -295,13 +308,16 @@ function buildExtras(desk, hasMonitor) {
 
 // ---------- Escena ----------
 export function createScene(container, { interactive = true, reducedMotion = false } = {}) {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const dpr = devicePixelRatio || 1;
+  const light = !interactive;   // móvil y tablet: menos calidad, más fluidez
+  const renderer = new WebGLRenderer({ antialias: dpr < 1.5, alpha: false, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(dpr, light ? 1.5 : 1.75));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
   container.append(renderer.domElement);
 
   const scene = new Scene();
@@ -311,7 +327,7 @@ export function createScene(container, { interactive = true, reducedMotion = fal
   const sun = new DirectionalLight('#FFF6EA', 1.6);
   sun.position.set(-120, 260, 220);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(light ? 512 : 1024, light ? 512 : 1024);
   Object.assign(sun.shadow.camera, { left: -150, right: 150, top: 150, bottom: -60, near: 50, far: 600 });
   sun.shadow.bias = -0.0005;
   sun.shadow.radius = 4;
@@ -366,7 +382,7 @@ export function createScene(container, { interactive = true, reducedMotion = fal
     draw();
     if (moving) frame = requestAnimationFrame(tick);
   }
-  const request = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  const request = () => { if (!frame && visible) frame = requestAnimationFrame(tick); };
   if (controls) controls.addEventListener('change', request);
 
   function frameCamera(gap, desk, instant) {
@@ -413,13 +429,19 @@ export function createScene(container, { interactive = true, reducedMotion = fal
     tags.push({ el, at: p });
   }
 
-  let last = null;
+  let last = null, pending = null, queued = 0;
   function update(s) {
+    pending = s;
+    if (!last) { build(); return; }
+    if (!queued) queued = requestAnimationFrame(() => { queued = 0; build(); });
+  }
+  function build() {
+    const s = pending;
     const first = !last;
     last = s;
     if (content) {
       scene.remove(content);
-      content.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map) { o.material.map.dispose(); o.material.dispose(); } });
+      content.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
     }
     tags.forEach((t) => t.el.remove());
     tags.length = 0;
@@ -457,6 +479,7 @@ export function createScene(container, { interactive = true, reducedMotion = fal
     content.add(chair);
 
     scene.add(content);
+    renderer.shadowMap.needsUpdate = true;
 
     setTag(`${gap} cm de hueco`, new Vector3(-gap / 2, DESK_TOP + 38, 0.5));
     setTag(`${desk.w} × ${desk.d} cm`, new Vector3(desk.w / 2 - 2, DESK_TOP + 2, desk.d));
@@ -475,6 +498,8 @@ export function createScene(container, { interactive = true, reducedMotion = fal
     if (last) frameCamera(last.gap, last.desk, true);
     request();
   }
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) request(); }).observe(container);
   const ro = new ResizeObserver(resize);
   ro.observe(container);
   renderer.domElement.setAttribute('role', 'img');

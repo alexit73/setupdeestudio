@@ -1347,3 +1347,4 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; }
 @media (max-width: 575.98px) {
   .plan #planSvg, .scene3d { aspect-ratio: 1 / 1; }
 }
+.view-toggle[aria-busy="true"] button[data-view="3d"] { opacity: .6; cursor: progress; }
