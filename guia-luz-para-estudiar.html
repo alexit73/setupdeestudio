@@ -20,13 +20,14 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Plano a escala de un escritorio de estudio dibujado por el configurador">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/styles.css?v=14" rel="stylesheet">
+  <link href="css/styles.css?v=16" rel="stylesheet">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Article","headline":"Qué luz es mejor para estudiar y dónde poner el flexo","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","name":"Setup de Estudio","url":"https://setupdeestudio.es/"},"publisher":{"@type":"Organization","name":"Setup de Estudio"},"mainEntityOfPage":"https://setupdeestudio.es/guia-luz-para-estudiar.html"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://setupdeestudio.es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://setupdeestudio.es/#guias"}, {"@type": "ListItem", "position": 3, "name": "Luz para estudiar", "item": "https://setupdeestudio.es/guia-luz-para-estudiar.html"}]}
   </script>
 </head>
 <body>
@@ -143,9 +144,9 @@
               <tr><th scope="col">Tono</th><th scope="col">Kelvin</th><th scope="col">Para qué</th></tr>
             </thead>
             <tbody>
-              <tr><td>Cálida</td><td>2.700–3.000 K</td><td>Por la noche, cuando ya vas a descansar</td></tr>
-              <tr><td>Neutra</td><td>Unos 4.000 K</td><td>Estudiar, leer y escribir</td></tr>
-              <tr><td>Fría</td><td>5.000 K o más</td><td>Trabajos de detalle durante poco rato</td></tr>
+              <tr><td data-label="Tono">Cálida</td><td data-label="Kelvin">2.700–3.000 K</td><td data-label="Para qué">Por la noche, cuando ya vas a descansar</td></tr>
+              <tr><td data-label="Tono">Neutra</td><td data-label="Kelvin">Unos 4.000 K</td><td data-label="Para qué">Estudiar, leer y escribir</td></tr>
+              <tr><td data-label="Tono">Fría</td><td data-label="Kelvin">5.000 K o más</td><td data-label="Para qué">Trabajos de detalle durante poco rato</td></tr>
             </tbody>
           </table>
         </div>
@@ -172,9 +173,9 @@
               <tr><th scope="col">Tu mesa</th><th scope="col">Flexo</th><th scope="col">Precio aprox.</th></tr>
             </thead>
             <tbody>
-              <tr><td>Pequeña, de 80 o 100 cm</td><td><a href="https://link.amazon/B005pKuhE" rel="sponsored nofollow noopener" target="_blank">SKYLEO con pinza</a>: no ocupa tablero</td><td>22 €</td></tr>
-              <tr><td>Compartida o si te mueves de sitio</td><td><a href="https://link.amazon/B05n8AG7w" rel="sponsored nofollow noopener" target="_blank">Lendoo LED</a>: con batería y USB</td><td>26 €</td></tr>
-              <tr><td>Grande, de 120 cm o más</td><td><a href="https://link.amazon/B0cawujnS" rel="sponsored nofollow noopener" target="_blank">Neatfi XL</a>: cabezal de 50 cm</td><td>136 €</td></tr>
+              <tr><td data-label="Tu mesa">Pequeña, de 80 o 100 cm</td><td data-label="Flexo"><a href="https://link.amazon/B005pKuhE" rel="sponsored nofollow noopener" target="_blank">SKYLEO con pinza</a>: no ocupa tablero</td><td data-label="Precio aprox.">22 €</td></tr>
+              <tr><td data-label="Tu mesa">Compartida o si te mueves de sitio</td><td data-label="Flexo"><a href="https://link.amazon/B05n8AG7w" rel="sponsored nofollow noopener" target="_blank">Lendoo LED</a>: con batería y USB</td><td data-label="Precio aprox.">26 €</td></tr>
+              <tr><td data-label="Tu mesa">Grande, de 120 cm o más</td><td data-label="Flexo"><a href="https://link.amazon/B0cawujnS" rel="sponsored nofollow noopener" target="_blank">Neatfi XL</a>: cabezal de 50 cm</td><td data-label="Precio aprox.">136 €</td></tr>
             </tbody>
           </table>
         </div>
@@ -241,6 +242,8 @@
             <li><a href="guia-residencia-universitaria.html">Qué llevar a una residencia</a></li>
             <li><a href="guia-setup-programacion.html">Setup para programar</a></li>
             <li><a href="guia-luz-para-estudiar.html">Qué luz es mejor para estudiar</a></li>
+            <li><a href="guia-habitacion-compartida.html">Estudiar en una habitación compartida</a></li>
+            <li><a href="guia-estudiar-de-pie.html">Estudiar de pie</a></li>
             <li><a href="index.html#configurador">Configurador</a></li>
           </ul>
         </div>

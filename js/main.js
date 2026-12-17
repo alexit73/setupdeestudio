@@ -20,6 +20,8 @@
   const splitSum = document.getElementById('splitSum');
   const shareBtn = document.getElementById('shareBtn');
   const shareMsg = document.getElementById('shareMsg');
+  const listJump = document.getElementById('listJump');
+  const listJumpTotal = document.getElementById('listJumpTotal');
 
   const VB_W = 180;          // ancho del viewBox (cm)
   const WALL_Y = 24;         // posición de la pared
@@ -82,6 +84,21 @@
       ]
     }
   };
+
+  // ---------- Alternativas para "Cambiar" ----------
+  const ALT = {
+    chair: [kits[300].chair, kits[500].chair, kits[800].chair],
+    screen: [kits[300].screen, kits[500].screen, kits[800].screen, kits[800].screenCoding],
+    input: [kits[300].input, kits[800].input, kits[300].inputCoding],
+    lamp: [kits[300].lamp, kits[500].lamp, kits[800].lamp]
+  };
+  const CAT_LABEL = { chair: 'silla', screen: 'pantalla', input: 'teclado', lamp: 'flexo' };
+  const isMech = (it) => it.name.includes('mecánico');
+  let overrides = {};   // productos que el usuario ha cambiado a mano
+
+  function track(name, params) {
+    if (window.gtag) window.gtag('event', name, params);
+  }
 
   // ---------- Utilidades ----------
   const NS = 'http://www.w3.org/2000/svg';
@@ -166,7 +183,7 @@
     const clip = el('clipPath', { id: 'deskClip' });
     clip.append(el('rect', { x: dx, y: dy, width: desk.w, height: desk.d, rx: 1.5 }));
     svg.querySelector('defs').append(clip);
-    const isBar = kit === kits[800];
+    const isBar = kit.lamp === kits[800].lamp;
     const lx = isBar ? cx : dx + 13;
     const ly = isBar ? dy + 12 : dy + 13;
     svg.append(el('ellipse', { cx: lx, cy: ly + 6, rx: isBar ? 42 : 30, ry: isBar ? 22 : 24, fill: 'url(#glow)', 'clip-path': 'url(#deskClip)' }));
@@ -206,7 +223,7 @@
     }
 
     // Teclado y ratón
-    const kw = isCoding ? 30 : 38;
+    const kw = (kit.mech ?? isCoding) ? 30 : 38;
     const ky = dy + desk.d - 15;
     svg.append(
       keyboard(cx - kw / 2 - 4, ky, kw, 11),
@@ -238,10 +255,10 @@
   }
 
   // ---------- Lista de compra ----------
-  function renderList(items) {
+  function renderList(items, cats = []) {
     list.replaceChildren();
     let total = 0;
-    for (const it of items) {
+    items.forEach((it, i) => {
       total += mid(it.price);
       const li = document.createElement('li');
       li.innerHTML = `
@@ -253,8 +270,18 @@
       li.querySelector('.item-price').textContent = it.price[0] === it.price[1] ? `≈ ${it.price[0]} €` : `${it.price[0]}–${it.price[1]} €`;
       li.querySelector('.item-detail').textContent = it.detail;
       li.querySelector('.item-link').href = it.url || '#';
+      const cat = cats[i];
+      if (cat) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'item-swap';
+        b.textContent = 'Cambiar';
+        b.setAttribute('aria-label', `Cambiar ${CAT_LABEL[cat]}: ver otra opción`);
+        b.addEventListener('click', () => swap(cat, it));
+        li.append(b);
+      }
       list.append(li);
-    }
+    });
     totalEl.textContent = euros(total);
     return euros(total);
   }
@@ -319,6 +346,19 @@
     });
   }
 
+  // ---------- Cambiar un producto ----------
+  function swap(cat, current) {
+    const opts = ALT[cat];
+    let i = opts.findIndex((o) => o.name === current.name);
+    let next = opts[(i + 1) % opts.length];
+    if (next.name === current.name) next = opts[(i + 2) % opts.length];
+    overrides[cat] = next;
+    update();
+    track('cambiar_producto', { categoria: CAT_LABEL[cat], producto: next.name });
+    const btn = [...list.querySelectorAll('.item-swap')].find((b) => b.getAttribute('aria-label').includes(CAT_LABEL[cat]));
+    if (btn) btn.focus();
+  }
+
   // ---------- Actualizar todo ----------
   function update() {
     const budget = Number(form.querySelector('input[name="budget"]:checked').value);
@@ -329,17 +369,19 @@
 
     spaceOut.textContent = `${gap} cm`;
 
-    const items = [
-      desk,
-      kit.chair,
-      (isCoding && kit.screenCoding) || kit.screen,
-      isCoding ? kit.inputCoding : kit.input,
-      kit.lamp,
-      ...kit.extras
-    ];
+    const chosen = {
+      chair: overrides.chair || kit.chair,
+      screen: overrides.screen || (isCoding && kit.screenCoding) || kit.screen,
+      input: overrides.input || (isCoding ? kit.inputCoding : kit.input),
+      lamp: overrides.lamp || kit.lamp
+    };
+    const items = [desk, chosen.chair, chosen.screen, chosen.input, chosen.lamp, ...kit.extras];
+    const cats = [null, 'chair', 'screen', 'input', 'lamp'];
 
-    drawPlan(gap, desk, kit, isCoding);
-    const total = renderList(items);
+    const planKit = { ...kit, ...chosen, screenCoding: null, mech: isMech(chosen.input) };
+    drawPlan(gap, desk, planKit, isCoding);
+    const total = renderList(items, cats);
+    if (listJumpTotal) listJumpTotal.textContent = `≈ ${total} €`;
 
     const extras = kit.extras.reduce((a, it) => a + mid(it.price), 0);
     const values = [mid(items[0].price), mid(items[1].price), mid(items[2].price), mid(items[3].price), mid(items[4].price), extras];
@@ -389,6 +431,7 @@
         document.getElementById(`b${budget}`).checked = true;
         space.value = String(gap);
         coding.checked = isCoding;
+        overrides = {};
         update();
         document.getElementById('configurador').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         if (window.gtag) window.gtag('event', 'cargar_setup', { setup: card.dataset.name });
@@ -412,7 +455,27 @@
     sync();
   }
 
-  form.addEventListener('input', update);
+  form.addEventListener('input', () => { overrides = {}; update(); });
+
+  // Medición: qué controles usa la gente (al soltar, no en cada paso del deslizador)
+  form.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.name === 'budget') track('usar_configurador', { campo: 'presupuesto', valor: t.value });
+    else if (t === space) track('usar_configurador', { campo: 'hueco', valor: space.value });
+    else if (t === coding) track('usar_configurador', { campo: 'programacion', valor: coding.checked ? 'si' : 'no' });
+  });
+
+  // Botón "Ver mi lista" en el móvil: aparece mientras ves el plano y la lista queda abajo
+  if (listJump && 'IntersectionObserver' in window) {
+    let cardIn = false, listIn = false;
+    const sync = () => { listJump.hidden = !(cardIn && !listIn); };
+    new IntersectionObserver(([e]) => { cardIn = e.isIntersecting; sync(); }, { threshold: 0.05 })
+      .observe(document.getElementById('configurador'));
+    new IntersectionObserver(([e]) => { listIn = e.isIntersecting; sync(); }, { threshold: 0 })
+      .observe(document.querySelector('.shopping') || list);
+    listJump.addEventListener('click', () => track('ver_lista_movil', {}));
+  }
+
   readUrl();
   update();
   drawPresets();
