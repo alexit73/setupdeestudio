@@ -1202,3 +1202,4 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; }
   .presets-nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .preset-track { scroll-behavior: auto; } }
+.item-link { align-self: end; height: auto; line-height: 1.3; }
