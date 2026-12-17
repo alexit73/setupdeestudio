@@ -524,7 +524,7 @@
     // Mismo tamaño que el plano para que la página no salte al cambiar
     const r = planSvg.getBoundingClientRect();
     sceneBox.style.aspectRatio = `${Math.round(r.width)} / ${Math.round(r.height)}`;
-    import('./escena3d.js?v=2').then(({ createScene }) => {
+    import('./escena3d.js?v=3').then(({ createScene }) => {
       viewToggle.removeAttribute('aria-busy');
       sceneBox.hidden = view !== '3d';
       if (view === '3d') planSvg.style.display = 'none';

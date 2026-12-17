@@ -9,11 +9,12 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Group, Mesh, InstancedMesh, Object3D,
   BoxGeometry, CylinderGeometry, SphereGeometry, PlaneGeometry, CircleGeometry,
-  MeshStandardMaterial, MeshBasicMaterial, HemisphereLight, DirectionalLight, SpotLight,
+  MeshLambertMaterial, MeshBasicMaterial, HemisphereLight, DirectionalLight, SpotLight,
   CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping, PCFShadowMap, Vector3, MathUtils
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const C = {
   suelo: '#E9DFCF', pared: '#F7F2EA', cinta: '#0F766E', hueco: '#D5ECE8',
@@ -22,7 +23,8 @@ const C = {
 };
 const DESK_TOP = 75;           // altura del tablero (cm)
 
-const mat = (color, o = {}) => new MeshStandardMaterial({ color, roughness: 0.7, metalness: 0, ...o });
+// Lambert: más barato que el material físico y suficiente para estos colores planos
+const mat = (color, o = {}) => { const { roughness, metalness, ...rest } = o; return new MeshLambertMaterial({ color, ...rest }); };
 const M = {
   suelo: mat(C.suelo, { roughness: 0.95, emissive: C.suelo, emissiveIntensity: 0.15 }),
   pared: mat(C.pared, { roughness: 1, emissive: C.pared, emissiveIntensity: 0.32 }),
@@ -306,6 +308,36 @@ function buildExtras(desk, hasMonitor) {
   return g;
 }
 
+
+// Junta todas las piezas que comparten material en una sola malla.
+// Pasa de ~200 objetos a ~20: girar la escena cuesta mucho menos.
+const NO_SHADOW = new Set([M.suelo, M.pared, M.hueco, M.cinta, M.luz]);
+function mergeByMaterial(root) {
+  root.updateMatrixWorld(true);
+  const groups = new Map();
+  const keep = [];
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    if (o.isInstancedMesh) { keep.push(o); return; }
+    let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
+    g.applyMatrix4(o.matrixWorld);
+    if (!groups.has(o.material)) groups.set(o.material, []);
+    groups.get(o.material).push(g);
+  });
+  const out = new Group();
+  for (const [m, list] of groups) {
+    const mesh = new Mesh(mergeGeometries(list, false), m);
+    mesh.receiveShadow = true;
+    mesh.castShadow = !NO_SHADOW.has(m);
+    out.add(mesh);
+    list.forEach((g) => g.dispose());
+  }
+  keep.forEach((k) => { k.updateMatrixWorld(true); k.matrix.copy(k.matrixWorld); k.matrixAutoUpdate = false; out.add(k); });
+  root.traverse((o) => { if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); });
+  return out;
+}
+
 // ---------- Escena ----------
 export function createScene(container, { interactive = true, reducedMotion = false } = {}) {
   const dpr = devicePixelRatio || 1;
@@ -323,7 +355,7 @@ export function createScene(container, { interactive = true, reducedMotion = fal
   const scene = new Scene();
   scene.background = new Color(C.pared);
 
-  scene.add(new HemisphereLight('#FFFFFF', '#D9CBB5', 1.6));
+  scene.add(new HemisphereLight('#FFFFFF', '#D9CBB5', 1.35));
   const sun = new DirectionalLight('#FFF6EA', 1.6);
   sun.position.set(-120, 260, 220);
   sun.castShadow = true;
@@ -348,14 +380,14 @@ export function createScene(container, { interactive = true, reducedMotion = fal
   }
 
   const tags = [];
+  const size = { w: 1, h: 1 };
   let content = null;
   let frame = 0, animating = false;
   const camGoal = { pos: new Vector3(), target: new Vector3() };
 
   function project(p) {
     const v = p.clone().project(camera);
-    const r = renderer.domElement.getBoundingClientRect();
-    return { x: (v.x + 1) / 2 * r.width, y: (1 - v.y) / 2 * r.height };
+    return { x: (v.x + 1) / 2 * size.w, y: (1 - v.y) / 2 * size.h };
   }
   function placeTags() {
     tags.forEach((t) => {
@@ -384,6 +416,18 @@ export function createScene(container, { interactive = true, reducedMotion = fal
   }
   const request = () => { if (!frame && visible) frame = requestAnimationFrame(tick); };
   if (controls) controls.addEventListener('change', request);
+  const fullRatio = renderer.getPixelRatio();
+  let idleTimer = 0;
+  if (controls) {
+    controls.addEventListener('start', () => {
+      clearTimeout(idleTimer);
+      if (renderer.getPixelRatio() !== 1) { renderer.setPixelRatio(1); renderer.setSize(size.w, size.h, false); }
+    });
+    controls.addEventListener('end', () => {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => { renderer.setPixelRatio(fullRatio); renderer.setSize(size.w, size.h, false); request(); }, 450);
+    });
+  }
 
   function frameCamera(gap, desk, instant) {
     const aspect = container.clientWidth / Math.max(container.clientHeight, 1);
@@ -470,7 +514,7 @@ export function createScene(container, { interactive = true, reducedMotion = fal
     lamp.position.copy(L.light);
     lamp.target.position.copy(L.target);
     lamp.angle = L.wide ? 1.05 : 0.75;
-    lamp.intensity = 2600;
+    lamp.intensity = 900;
 
     content.add(buildExtras(desk, monitor));
 
@@ -478,6 +522,7 @@ export function createScene(container, { interactive = true, reducedMotion = fal
     chair.position.set(0, 0, desk.d + 12);
     content.add(chair);
 
+    content = mergeByMaterial(content);
     scene.add(content);
     renderer.shadowMap.needsUpdate = true;
 
@@ -493,6 +538,7 @@ export function createScene(container, { interactive = true, reducedMotion = fal
     const w = container.clientWidth, h = container.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
+    size.w = w; size.h = h;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     if (last) frameCamera(last.gap, last.desk, true);
