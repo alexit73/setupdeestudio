@@ -1397,3 +1397,5 @@ body:has(.cookie-banner) .list-jump { display: none !important; }
 @media (max-width: 575.98px) { .nav-links { flex-wrap: wrap; } }
 .prod-actions { flex-wrap: wrap; }
 .prod-actions .btn, .prod-more { white-space: nowrap; }
+/* Aire entre una tabla y el texto que la sigue */
+.prose .table-responsive { margin-bottom: 1.5rem; }
