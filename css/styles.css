@@ -1400,6 +1400,3 @@ body:has(.cookie-banner) .list-jump { display: none !important; }
 .prod-actions .btn, .prod-more { white-space: nowrap; }
 /* Aire entre una tabla y el texto que la sigue */
 .prose .table-responsive { margin-bottom: 1.5rem; }
-/* Medidas en perspectiva: la imagen es vertical, así que no la dejamos crecer de más */
-.measure-iso { max-width: 30rem; margin: 0 auto; }
-.measure-figure:has(.measure-iso) { padding: 1rem; }
