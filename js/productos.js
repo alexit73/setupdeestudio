@@ -45,7 +45,25 @@
     history.replaceState(null, '', url);
   }
 
+  // Solo se ofrecen los usos que tienen algún producto del tipo elegido.
+  // Si el uso marcado deja de tener sentido (p. ej. "Silencioso" en Sillas), vuelve a "Cualquier uso".
+  function syncUses() {
+    const cat = value('cat');
+    const available = new Set();
+    for (const li of items) {
+      if (!cat || li.dataset.cat === cat) li.dataset.usos.split(' ').filter(Boolean).forEach((u) => available.add(u));
+    }
+    form.querySelectorAll('input[name="uso"]').forEach((input) => {
+      if (!input.value) return;
+      const show = available.has(input.value);
+      input.hidden = !show;
+      form.querySelector(`label[for="${input.id}"]`).hidden = !show;
+      if (!show && input.checked) setRadio('uso', '');
+    });
+  }
+
   function apply() {
+    syncUses();
     const state = { cat: value('cat'), uso: value('uso'), max: Number(range.value), orden: sort.value };
     rangeOut.textContent = state.max >= LIMIT ? 'Sin límite' : `Hasta ${state.max} €`;
 
