@@ -801,7 +801,8 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; }
 .brand-dot { color: var(--naranja); }
 .nav-links a { color: var(--tinta); font-weight: 600; font-size: .95rem; border-radius: var(--r-ctrl); }
 .nav-links a:hover { background: var(--calido); }
-.nav-links li:first-child a { background: var(--naranja-claro); color: var(--naranja-osc); }
+/* El apartado en el que estás queda marcado */
+.nav-links a[aria-current="page"] { background: var(--naranja-claro); color: var(--naranja-osc); }
 
 /* Portada */
 .hero { background: transparent; padding: 3rem 0 4rem; }
