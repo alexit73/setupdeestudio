@@ -1323,3 +1323,9 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; }
   .view-toggle { top: 1.5rem; right: 1.5rem; }
 }
 .preset-plan .iso-tag { display: none; }
+/* La columna "Qué es" puede partirse en dos líneas para que la tabla quepa */
+.spec-table td[data-label]:not([data-label="Precio"]):not([data-label="Precio aprox."]):not([data-label="Enlace"]):not([data-label="Medidas"]):not([data-label="Valoración"]) { white-space: normal; }
+.prose .spec-table { font-size: .9375rem; }
+.spec-table td, .spec-table th { padding-left: .75rem !important; padding-right: .75rem !important; }
+/* Mientras se ve el aviso de cookies, el botón "Ver mi lista" no lo tapa */
+body:has(.cookie-banner) .list-jump { display: none !important; }
