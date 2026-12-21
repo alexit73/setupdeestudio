@@ -1290,40 +1290,46 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; }
 }
 .spec-table.table-text td { white-space: normal !important; min-width: 7rem; }
 
-/* ---------- Vista en perspectiva (isométrica) ---------- */
+/* ---------- Visor de escritorio 3D ---------- */
 .plan.room { position: relative; }
-.iso { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; border-radius: var(--r-item); }
-.iso-tag rect { fill: var(--tinta); }
-.iso-tag text { fill: #fff; font-size: 5.2px; font-weight: 600; }
+.desk3d-view { position: relative; padding-top: .9rem; }
+.desk3d-view[hidden], .desk3d-status[hidden] { display: none !important; }
+.desk3d-canvas {
+  display: block; width: 100%; aspect-ratio: 6 / 5; height: auto;
+  background: #f2eee7; border-radius: var(--r-item);
+  cursor: grab; touch-action: none; user-select: none;
+}
+.desk3d-canvas.is-dragging { cursor: grabbing; }
+.desk3d-controls {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; margin-top: .65rem;
+}
+.desk3d-controls button {
+  min-width: 40px; min-height: 40px; padding: .2rem .65rem; border: 1px solid var(--linea-fuerte);
+  border-radius: 999px; background: var(--superficie); color: var(--tinta);
+  font: inherit; font-size: 1.15rem; font-weight: 600; line-height: 1; cursor: pointer;
+}
+.desk3d-controls button:hover { border-color: var(--cobalto); color: var(--cobalto); }
+.desk3d-controls .desk3d-reset { font-size: .8125rem; padding: 0 .85rem; }
+.desk3d-help, .desk3d-status { font-size: .8rem; color: var(--gris); text-align: center; margin: .55rem 0 0; }
 .view-toggle {
-  position: absolute;
-  top: 1.85rem;
-  right: 1.85rem;
-  z-index: 2;
-  display: inline-flex;
-  padding: 3px;
-  gap: 2px;
-  background: rgba(255, 255, 255, .92);
-  border: 1px solid var(--linea);
-  border-radius: 999px;
-  box-shadow: var(--sombra);
+  position: relative; display: flex; width: max-content; margin: 0 0 -.5rem auto;
+  padding: 3px; gap: 2px; background: #fff; border: 1px solid var(--linea);
+  border-radius: 999px; box-shadow: var(--sombra);
 }
 .view-toggle button {
-  border: 0;
-  background: transparent;
-  color: var(--tinta);
-  font: inherit;
-  font-size: .8125rem;
-  font-weight: 600;
-  padding: .3rem .8rem;
-  border-radius: 999px;
+  min-height: 34px; border: 0; background: transparent; color: var(--tinta);
+  font: inherit; font-size: .8125rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px;
 }
 .view-toggle button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.view-toggle button:disabled { opacity: .48; cursor: not-allowed; }
 .view-toggle button:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+.plan.room #planSvg { margin-top: 1.1rem; }
+.preset-plan { background: #f2eee7; border-radius: 9px; }
 @media (max-width: 575.98px) {
-  .view-toggle { top: 1.5rem; right: 1.5rem; }
+  .desk3d-view { padding-top: 1rem; }
+  .desk3d-controls { gap: .25rem; }
+  .desk3d-controls button { min-width: 36px; min-height: 38px; }
 }
-.preset-plan .iso-tag { display: none; }
 /* La columna "Qué es" puede partirse en dos líneas para que la tabla quepa */
 .spec-table td[data-label]:not([data-label="Precio"]):not([data-label="Precio aprox."]):not([data-label="Enlace"]):not([data-label="Medidas"]):not([data-label="Valoración"]) { white-space: normal; }
 .prose .spec-table { font-size: .9375rem; }

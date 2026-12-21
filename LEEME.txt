@@ -1,0 +1,41 @@
+SETUP DE ESTUDIO — ACTUALIZACIÓN DEL CONFIGURADOR A 3D
+
+INSTALACIÓN
+Descomprimir el ZIP en la raíz del proyecto existente y aceptar la sustitución
+de los archivos indicados. Conservar todas las demás páginas, imágenes, fuentes
+y scripts del proyecto original.
+
+Archivos para sustituir:
+- index.html
+- css/styles.css
+- js/main.js
+
+Archivo nuevo para añadir:
+- js/desk3d.js
+
+index.html ya incluye desk3d.js antes de main.js. No hace falta añadir ninguna
+etiqueta manualmente, instalar dependencias ni ejecutar una compilación.
+
+USO
+Por defecto se presenta la vista 3D (si no se había guardado la preferencia
+por el plano 2D). Arrastrar para orbitar alrededor del escritorio; usar los
+botones de giro, zoom y restablecimiento. En una pantalla táctil se puede girar
+con un dedo y cambiar el zoom con dos dedos. Con el visor enfocado, las flechas,
++ y - permiten manejar la cámara; Inicio restablece la vista.
+
+El plano 2D conserva las cotas. Si WebGL no está disponible, se selecciona
+automáticamente. Las cuatro miniaturas de ejemplo también son 3D cuando
+WebGL está disponible y se cargan al acercarse a su sección.
+
+RENDIMIENTO
+WebGL nativo; no se añade ninguna librería o textura externa. Mallas de
+baja densidad, lotes de geometría, sombras simuladas, resolución máxima
+adaptativa de 960 píxeles por lado y renderizado solo cuando hay cambios.
+Los modelos son representaciones aproximadas, no escaneos de los productos.
+
+VALIDACIÓN
+Se ha comprobado la sintaxis de ambos JS, la geometría y el encuadre de
+varias configuraciones mediante renderizado de prueba, y la integración
+del configurador mediante un DOM de prueba. No se ha medido el rendimiento
+en dispositivos reales ni se ha podido abrir el proyecto completo en un
+navegador en este entorno. Se recomienda probarlo en móvil y escritorio.
