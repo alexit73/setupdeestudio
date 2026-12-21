@@ -1590,9 +1590,49 @@ main:focus { outline: none; }
 
 .split-sum[data-state=over] { color:#8A251A; }
 
-/* Móvil: el menú ocupa dos filas, así que no se queda fijo arriba al bajar */
-@media (max-width: 575.98px) {
-  .site-header { position: static; }
-  .site-header .nav-links { row-gap: 0; }
-  .site-header .nav-links a { min-height: 40px; padding: .4rem .25rem; }
+/* =========================================================
+   Menú hamburguesa en móvil y tablet (hasta 767 px)
+   ========================================================= */
+.nav-toggle { display: none; }
+@media (max-width: 767.98px) {
+  .site-header { position: sticky; top: 0; }
+  .site-header nav { flex-wrap: wrap; row-gap: 0; padding-block: .6rem !important; }
+  .nav-toggle {
+    display: inline-flex; align-items: center; gap: .55rem;
+    min-height: 44px; padding: .45rem .85rem;
+    background: var(--superficie); color: var(--tinta);
+    border: 1px solid var(--linea); border-radius: var(--r-ctrl, 999px);
+    font: inherit; font-weight: 600; font-size: .9375rem; cursor: pointer;
+  }
+  .nav-toggle:hover { background: var(--calido); }
+  .nav-toggle:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 2px; }
+  .nav-toggle-icon { position: relative; width: 18px; height: 12px; display: inline-block; }
+  .nav-toggle-icon span {
+    position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px;
+    background: currentColor; transition: transform .2s ease, opacity .2s ease;
+  }
+  .nav-toggle-icon span:nth-child(1) { top: 0; }
+  .nav-toggle-icon span:nth-child(2) { top: 5px; }
+  .nav-toggle-icon span:nth-child(3) { top: 10px; }
+  .is-open .nav-toggle-icon span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+  .is-open .nav-toggle-icon span:nth-child(2) { opacity: 0; }
+  .is-open .nav-toggle-icon span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+  .site-header .nav-links { display: none !important; }
+  .site-header.is-open .nav-links {
+    display: flex !important; flex-direction: column; align-items: stretch; gap: .15rem;
+    width: 100%; margin: .5rem 0 .25rem !important; padding-top: .35rem;
+    border-top: 1px solid var(--linea);
+  }
+  .site-header .nav-links li { display: block; }
+  .site-header .nav-links a {
+    display: flex; align-items: center; justify-content: flex-start; text-align: left;
+    min-height: 48px; padding: .6rem .75rem; font-size: 1rem;
+  }
+  /* La cabecera fija mide unos 64 px: los anclajes quedan por debajo */
+  html { scroll-padding-top: 4.75rem; }
+  .prose h2[id], .prose h3[id], #configurador { scroll-margin-top: 4.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle-icon span { transition: none; }
 }
