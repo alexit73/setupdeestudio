@@ -9,7 +9,7 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <meta name="theme-color" content="#F4F5F2">
+  <meta name="theme-color" content="#FAF7F2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Setup de Estudio">
   <meta property="og:locale" content="es_ES">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/styles.css?v=28" rel="stylesheet">
+  <link href="css/styles.css?v=30" rel="stylesheet">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "WebSite", "name": "Setup de Estudio", "alternateName": "setupdeestudio.es", "url": "https://setupdeestudio.es/"}
   </script>
@@ -33,10 +33,11 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta montar un sitio de estudio completo?", "acceptedAnswer": {"@type": "Answer", "text": "Con mesa, silla, flexo, soporte para el portátil, teclado y ratón, desde unos 175 €. Añadiendo un monitor de 24 pulgadas, unos 270 €. Si ya tienes mesa y silla, con menos de 50 € mejoras mucho la postura."}}, {"@type": "Question", "name": "¿Qué medidas debe tener un escritorio para estudiar?", "acceptedAnswer": {"@type": "Answer", "text": "Para un portátil y apuntes, 80 × 50 cm como mínimo. El tamaño más cómodo es 100 × 50 cm. La altura estándar es de 73 a 76 cm. Si vas a poner monitor, busca al menos 50 cm de fondo."}}, {"@type": "Question", "name": "¿Merece la pena un monitor si estudio con portátil?", "acceptedAnswer": {"@type": "Answer", "text": "Si programas, haces trabajos largos o consultas apuntes mientras escribes, sí: ver dos cosas a la vez sin cambiar de ventana se nota cada día. Uno de 24 pulgadas Full HD es suficiente."}}, {"@type": "Question", "name": "¿Puedo montarlo si no puedo agujerear la pared?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Una mesa de patas, un flexo de pinza y una canaleta adhesiva no necesitan taladro. Solo la mesa plegable de pared hay que atornillarla."}}, {"@type": "Question", "name": "¿Ganáis dinero con los enlaces?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Somos afiliados de Amazon: si compras desde un enlace, Amazon nos paga una pequeña comisión. Tú pagas lo mismo, y la comisión no decide qué productos recomendamos."}}, {"@type": "Question", "name": "¿Cada cuánto se actualizan los precios?", "acceptedAnswer": {"@type": "Answer", "text": "Cada precio lleva la fecha en que se consultó y los revisamos una vez al mes. Los precios de Amazon cambian a menudo, así que el válido es siempre el que ves al entrar en el producto."}}]}
   </script>
+  <noscript><style>#configForm,.item-swap,.preset-load,.presets-nav{display:none!important}</style></noscript>
 </head>
 <body>
 
-  <a class="skip-link" href="#configurador">Saltar al configurador</a>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
   <header class="site-header">
     <nav class="container d-flex flex-wrap align-items-center justify-content-between py-3" aria-label="Principal">
@@ -51,22 +52,23 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- HERO = CONFIGURADOR -->
     <section id="inicio" class="hero">
       <div class="container">
         <div class="hero-intro">
           <h1 class="hero-title">Tu escritorio de estudio, a la medida de tu cuarto y de tu bolsillo.</h1>
-          <p class="hero-lead">Dinos cuánto quieres gastar y cuánto hueco tienes. Te dibujamos el escritorio a escala y te decimos qué comprar.</p>
+          <p class="hero-lead">Elige tu presupuesto y el espacio disponible. Visualiza tu escritorio en 3D, comprueba las medidas y encuentra qué comprar.</p>
         </div>
         <div class="studio-card" id="configurador">
+          <noscript><p class="verdict">Activa JavaScript para personalizar tu escritorio. Mientras tanto, puedes consultar el plano y la lista orientativa de 500 €.</p></noscript>
           <div class="row g-4 g-xl-5">
             <div class="col-lg-7">
             <form class="config" id="configForm" aria-describedby="configHelp">
               <div class="config-top">
               <fieldset class="config-group">
                 <legend>Presupuesto total</legend>
-                <div class="chips" role="radiogroup">
+                <div class="chips">
                   <input type="radio" class="btn-check" name="budget" id="b300" value="300">
                   <label class="chip" for="b300">300 €</label>
                   <input type="radio" class="btn-check" name="budget" id="b500" value="500" checked>
@@ -93,41 +95,46 @@
             </form>
 
             <figure class="plan room" aria-labelledby="planCaption">
-              <div class="view-toggle" id="viewToggle" role="group" aria-label="Cómo ver tu escritorio">
+              <div class="view-toggle" id="viewToggle" hidden role="group" aria-label="Cómo ver tu escritorio">
                 <button type="button" data-view="3d" aria-pressed="true">Vista 3D</button>
                 <button type="button" data-view="plano" aria-pressed="false">Plano</button>
               </div>
-              <div id="desk3dView" class="desk3d-view">
-                <canvas id="deskCanvas" class="desk3d-canvas" tabindex="0" role="img" aria-label="Escritorio 3D interactivo" aria-describedby="desk3dHelp planCaption"></canvas>
+              <div id="desk3dView" class="desk3d-view" hidden>
+                <canvas id="deskCanvas" class="desk3d-canvas" tabindex="0" width="720" height="600" role="img" aria-label="Escritorio 3D interactivo" aria-describedby="desk3dHelp planCaption"></canvas>
                 <div class="desk3d-controls" id="desk3dControls" role="group" aria-label="Controles de la cámara">
                   <button type="button" data-camera="left" aria-label="Girar a la izquierda" title="Girar a la izquierda">↶</button>
                   <button type="button" data-camera="right" aria-label="Girar a la derecha" title="Girar a la derecha">↷</button>
+                  <button type="button" data-camera="up" aria-label="Subir la cámara" title="Subir la cámara">↑</button>
+                  <button type="button" data-camera="down" aria-label="Bajar la cámara" title="Bajar la cámara">↓</button>
                   <button type="button" data-camera="out" aria-label="Alejar" title="Alejar">−</button>
                   <button type="button" data-camera="in" aria-label="Acercar" title="Acercar">+</button>
                   <button type="button" data-camera="reset" class="desk3d-reset">Restablecer</button>
                 </div>
-                <p id="desk3dHelp" class="desk3d-help">Arrastra para girar · Usa + y − para acercar o alejar</p>
+                <p id="desk3dHelp" class="desk3d-help"><span class="help-desktop">Arrastra para girar. Con el visor enfocado, usa las flechas y + / −.</span><span class="help-touch">Desliza de lado para girar. Usa los botones para ajustar la cámara.</span></p>
               </div>
               <p id="desk3dStatus" class="desk3d-status" role="status" hidden></p>
-              <svg id="planSvg" style="display:none" viewBox="0 0 180 128" role="img" aria-labelledby="planCaption"><defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#DDBA92"></stop><stop offset="0.35" stop-color="#D3AC80"></stop><stop offset="0.6" stop-color="#DBB68C"></stop><stop offset="1" stop-color="#CFA676"></stop></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.95"></stop><stop offset="0.45" stop-color="#FFC45E" stop-opacity="0.45"></stop><stop offset="1" stop-color="#FFB547" stop-opacity="0"></stop></radialGradient><filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.2" flood-color="#1C2230" flood-opacity="0.22"></feDropShadow></filter><clipPath id="deskClip"><rect x="40" y="24" width="100" height="50" rx="1.5"></rect></clipPath></defs><rect x="35" y="24" width="110" height="102" class="p-gap"></rect><line x1="35" y1="24" x2="35" y2="126" class="p-gap-edge"></line><line x1="145" y1="24" x2="145" y2="126" class="p-gap-edge"></line><line x1="35" y1="14" x2="145" y2="14" class="p-dim"></line><line x1="35" y1="11.5" x2="35" y2="16.5" class="p-dim"></line><line x1="145" y1="11.5" x2="145" y2="16.5" class="p-dim"></line><g class="p-tag"><rect x="69.875" y="9.8" width="40.25" height="6.4" rx="3.2"></rect><text x="90" y="14.3" text-anchor="middle">110 cm de hueco</text></g><rect x="0" y="21" width="180" height="3" rx="1.5" class="p-wall"></rect><rect x="40" y="24" width="100" height="50" rx="1.5" class="p-desk" filter="url(#soft)"></rect><ellipse cx="53" cy="43" rx="30" ry="24" fill="url(#glow)" clip-path="url(#deskClip)"></ellipse><g filter="url(#soft)"><rect x="82" y="28" width="16" height="8" rx="2" class="p-device"></rect><rect x="63" y="26.5" width="54" height="3" rx="1.2" class="p-device"></rect></g><g filter="url(#soft)"><circle cx="46" cy="30" r="4.2" class="p-lamp"></circle><line x1="46" y1="30" x2="53" y2="37" class="p-arm"></line><circle cx="53" cy="37" r="3" class="p-lamp-head"></circle></g><g filter="url(#soft)"><rect x="67" y="59" width="38" height="11" rx="1.4" class="p-device-light"></rect><rect x="68.25" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="70.65" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="73.05" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="75.45" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="77.85" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="80.25" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="82.65" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="85.05" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="87.45" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="89.85" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="92.25" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="94.65" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="97.05" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="99.45" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="101.85" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="68.25" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="70.65" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="73.05" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="75.45" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="77.85" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="80.25" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="82.65" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="85.05" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="87.45" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="89.85" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="92.25" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="94.65" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="97.05" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="99.45" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="101.85" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="68.25" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="70.65" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="73.05" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="75.45" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="77.85" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="80.25" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="82.65" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="85.05" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="87.45" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="89.85" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="92.25" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="94.65" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="97.05" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="99.45" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="101.85" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="68.25" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="70.65" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="73.05" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="75.45" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="77.85" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="80.25" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="82.65" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="85.05" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="87.45" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="89.85" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="92.25" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="94.65" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="97.05" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="99.45" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="101.85" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect></g><ellipse cx="113" cy="64.5" rx="3" ry="4.6" class="p-device-light" filter="url(#soft)"></ellipse><g filter="url(#soft)"><rect x="71" y="74" width="3.5" height="22" rx="1.75" class="p-chair"></rect><rect x="105.5" y="74" width="3.5" height="22" rx="1.75" class="p-chair"></rect><rect x="75" y="70" width="30" height="30" rx="9" class="p-chair-seat"></rect><rect x="73" y="100" width="34" height="7" rx="3.5" class="p-chair"></rect></g><line x1="145" y1="24" x2="145" y2="74" class="p-dim"></line><line x1="143" y1="24" x2="147" y2="24" class="p-dim"></line><line x1="143" y1="74" x2="147" y2="74" class="p-dim"></line><g class="p-tag"><rect x="146.5" y="44.8" width="16.75" height="6.4" rx="3.2"></rect><text x="154.875" y="49.3" text-anchor="middle">50 cm</text></g><g class="p-tag"><rect x="41" y="76.3" width="19.1" height="6.4" rx="3.2"></rect><text x="50.55" y="80.8" text-anchor="middle">100 cm</text></g></svg>
-              <figcaption id="planCaption" class="plan-caption">Mesa de 100 × 50 cm en un hueco de 110 cm: te sobran 10 cm, y te quedan unos 230 € de margen.</figcaption>
+              <svg id="planSvg" viewBox="0 0 180 128" role="img" aria-labelledby="planCaption"><defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#DDBA92"></stop><stop offset="0.35" stop-color="#D3AC80"></stop><stop offset="0.6" stop-color="#DBB68C"></stop><stop offset="1" stop-color="#CFA676"></stop></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.95"></stop><stop offset="0.45" stop-color="#FFC45E" stop-opacity="0.45"></stop><stop offset="1" stop-color="#FFB547" stop-opacity="0"></stop></radialGradient><filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.2" flood-color="#1C2230" flood-opacity="0.22"></feDropShadow></filter><clipPath id="deskClip"><rect x="40" y="24" width="100" height="50" rx="1.5"></rect></clipPath></defs><rect x="35" y="24" width="110" height="102" class="p-gap"></rect><line x1="35" y1="24" x2="35" y2="126" class="p-gap-edge"></line><line x1="145" y1="24" x2="145" y2="126" class="p-gap-edge"></line><line x1="35" y1="14" x2="145" y2="14" class="p-dim"></line><line x1="35" y1="11.5" x2="35" y2="16.5" class="p-dim"></line><line x1="145" y1="11.5" x2="145" y2="16.5" class="p-dim"></line><g class="p-tag"><rect x="69.875" y="9.8" width="40.25" height="6.4" rx="3.2"></rect><text x="90" y="14.3" text-anchor="middle">110 cm de hueco</text></g><rect x="0" y="21" width="180" height="3" rx="1.5" class="p-wall"></rect><rect x="40" y="24" width="100" height="50" rx="1.5" class="p-desk" filter="url(#soft)"></rect><ellipse cx="53" cy="43" rx="30" ry="24" fill="url(#glow)" clip-path="url(#deskClip)"></ellipse><g filter="url(#soft)"><rect x="82" y="28" width="16" height="8" rx="2" class="p-device"></rect><rect x="63" y="26.5" width="54" height="3" rx="1.2" class="p-device"></rect></g><g filter="url(#soft)"><circle cx="46" cy="30" r="4.2" class="p-lamp"></circle><line x1="46" y1="30" x2="53" y2="37" class="p-arm"></line><circle cx="53" cy="37" r="3" class="p-lamp-head"></circle></g><g filter="url(#soft)"><rect x="67" y="59" width="38" height="11" rx="1.4" class="p-device-light"></rect><rect x="68.25" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="70.65" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="73.05" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="75.45" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="77.85" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="80.25" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="82.65" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="85.05" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="87.45" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="89.85" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="92.25" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="94.65" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="97.05" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="99.45" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="101.85" y="60.25" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="68.25" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="70.65" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="73.05" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="75.45" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="77.85" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="80.25" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="82.65" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="85.05" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="87.45" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="89.85" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="92.25" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="94.65" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="97.05" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="99.45" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="101.85" y="62.5" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="68.25" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="70.65" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="73.05" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="75.45" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="77.85" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="80.25" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="82.65" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="85.05" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="87.45" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="89.85" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="92.25" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="94.65" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="97.05" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="99.45" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="101.85" y="64.75" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="68.25" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="70.65" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="73.05" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="75.45" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="77.85" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="80.25" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="82.65" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="85.05" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="87.45" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="89.85" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="92.25" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="94.65" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="97.05" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="99.45" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect><rect x="101.85" y="67" width="1.9" height="1.75" rx="0.3" class="p-key"></rect></g><ellipse cx="113" cy="64.5" rx="3" ry="4.6" class="p-device-light" filter="url(#soft)"></ellipse><g filter="url(#soft)"><rect x="71" y="74" width="3.5" height="22" rx="1.75" class="p-chair"></rect><rect x="105.5" y="74" width="3.5" height="22" rx="1.75" class="p-chair"></rect><rect x="75" y="70" width="30" height="30" rx="9" class="p-chair-seat"></rect><rect x="73" y="100" width="34" height="7" rx="3.5" class="p-chair"></rect></g><line x1="145" y1="24" x2="145" y2="74" class="p-dim"></line><line x1="143" y1="24" x2="147" y2="24" class="p-dim"></line><line x1="143" y1="74" x2="147" y2="74" class="p-dim"></line><g class="p-tag"><rect x="146.5" y="44.8" width="16.75" height="6.4" rx="3.2"></rect><text x="154.875" y="49.3" text-anchor="middle">50 cm</text></g><g class="p-tag"><rect x="41" y="76.3" width="19.1" height="6.4" rx="3.2"></rect><text x="50.55" y="80.8" text-anchor="middle">100 cm</text></g></svg>
+              <figcaption id="planCaption" class="plan-caption" title="Representación orientativa de los productos y del espacio de la mesa">Mesa de 100 × 50 cm en un hueco de 110 cm: te sobran 10 cm.</figcaption>
             </figure>
 
             <div class="split">
               <div class="split-head">
                 <h2 class="split-title">En qué se va tu presupuesto</h2>
-                <span class="split-sum" id="splitSum">≈ 270 de 500 €</span>
+                <span class="split-sum" id="splitSum">≈ 268 de 500 €</span>
               </div>
-              <div class="split-bar" id="splitBar" role="img" aria-label="Mesa: 35 €, Silla: 75 €, Pantalla: 82 €, Teclado y ratón: 20 €, Flexo: 26 €, Cables y enchufes: 30 €, Te sobra: 230 €"><span class="split-seg split-mesa" style="width: 7%;"></span><span class="split-seg split-silla" style="width: 15%;"></span><span class="split-seg split-pantalla" style="width: 16.4%;"></span><span class="split-seg split-teclado" style="width: 4%;"></span><span class="split-seg split-luz" style="width: 5.2%;"></span><span class="split-seg split-extras" style="width: 6%;"></span><span class="split-seg split-margen" style="width: 46%;"></span></div>
-              <ul class="split-legend list-unstyled" id="splitLegend"><li><span class="split-dot split-mesa"></span><span class="split-name">Mesa</span><span class="split-val">35 €</span></li><li><span class="split-dot split-silla"></span><span class="split-name">Silla</span><span class="split-val">75 €</span></li><li><span class="split-dot split-pantalla"></span><span class="split-name">Pantalla</span><span class="split-val">82 €</span></li><li><span class="split-dot split-teclado"></span><span class="split-name">Teclado y ratón</span><span class="split-val">20 €</span></li><li><span class="split-dot split-luz"></span><span class="split-name">Flexo</span><span class="split-val">26 €</span></li><li><span class="split-dot split-extras"></span><span class="split-name">Cables y enchufes</span><span class="split-val">30 €</span></li><li><span class="split-dot split-margen"></span><span class="split-name">Te sobra</span><span class="split-val">230 €</span></li></ul>
+              <div class="split-bar" id="splitBar" role="img" aria-label="Mesa: 35 €, Silla: 75 €, Pantalla: 82 €, Periféricos: 20 €, Flexo: 26 €, Cables y enchufes: 30 €, Te sobra: 232 €"><span class="split-seg split-mesa" style="width: 7%;"></span><span class="split-seg split-silla" style="width: 15%;"></span><span class="split-seg split-pantalla" style="width: 16.4%;"></span><span class="split-seg split-teclado" style="width: 4%;"></span><span class="split-seg split-luz" style="width: 5.2%;"></span><span class="split-seg split-extras" style="width: 6%;"></span><span class="split-seg split-margen" style="width: 46.4%;"></span></div>
+              <ul class="split-legend list-unstyled" id="splitLegend"><li><span class="split-dot split-mesa"></span><span class="split-name">Mesa</span><span class="split-val">35 €</span></li><li><span class="split-dot split-silla"></span><span class="split-name">Silla</span><span class="split-val">75 €</span></li><li><span class="split-dot split-pantalla"></span><span class="split-name">Pantalla</span><span class="split-val">82 €</span></li><li><span class="split-dot split-teclado"></span><span class="split-name">Periféricos</span><span class="split-val">20 €</span></li><li><span class="split-dot split-luz"></span><span class="split-name">Flexo</span><span class="split-val">26 €</span></li><li><span class="split-dot split-extras"></span><span class="split-name">Cables y enchufes</span><span class="split-val">30 €</span></li><li><span class="split-dot split-margen"></span><span class="split-name">Te sobra</span><span class="split-val">232 €</span></li></ul>
             </div>
             </div>
             <div class="col-lg-5">
-            <div class="shopping" aria-live="polite">
+            <div class="shopping">
               <div class="d-flex justify-content-between align-items-baseline mb-2">
                 <h2 class="shopping-title">Tu lista de compra</h2>
-                <p class="shopping-total mb-0">≈ <span id="total">270</span> €</p>
+                <p class="shopping-total mb-0">≈ <span id="total">268</span> €</p>
               </div>
+              <p id="budgetStatus" class="budget-status" data-state="ok">232 € de margen</p>
+              <p id="excludedNote" class="excluded-note" hidden></p>
+              <p id="setupStatus" class="visually-hidden" role="status" aria-live="polite"></p>
               <ol id="shoppingList" tabindex="-1" class="shopping-list list-unstyled mb-2"><li>
         <span class="item-name">Escritorio Devoko 100 × 50 cm</span>
         <span class="item-price">≈ 35 €</span>
@@ -157,13 +164,18 @@
         <span class="item-price">≈ 8 €</span>
         <span class="item-detail">Esconde los cables por la pared, sin taladrar.</span>
         <a class="item-link" rel="sponsored nofollow noopener" target="_blank" href="https://link.amazon/B09RM5wfq">Ver en Amazon</a></li></ol>
+              <div class="share">
+                <button type="button" class="share-btn" id="shareBtn" hidden>Copiar enlace de mi setup</button>
+                <button type="button" class="share-btn" id="resetChoices" hidden>Restaurar recomendaciones</button>
+                <p id="shareMsg" class="share-msg" role="status" aria-live="polite"></p>
+              </div>
               <p class="shopping-note">Precios orientativos de diciembre de 2026. Cada enlace lleva al producto en Amazon, donde verás el precio actual.</p>
             </div>
             </div>
           </div>
         </div>
       </div>
-      <a href="#shoppingList" class="list-jump" id="listJump" hidden>Ver mi lista · <span id="listJumpTotal">≈ 270 €</span></a>
+      <a href="#shoppingList" class="list-jump" id="listJump" hidden>Ver mi lista · <span id="listJumpTotal">≈ 268 €</span></a>
     </section>
 
     <!-- SETUPS LISTOS -->
@@ -181,39 +193,39 @@
         </div>
         <ul class="preset-track list-unstyled" id="presetTrack" tabindex="0" aria-label="Setups de ejemplo">
             <li class="preset" data-name="residencia" data-budget="300" data-gap="80" data-coding="0">
-              <div class="preset-art"><canvas class="preset-plan" width="480" height="400" role="img" aria-label="Vista 3D del setup residencia"></canvas></div>
+              <div class="preset-art"><img class="preset-plan" src="img/setups/residencia.webp" width="720" height="600" alt="Vista 3D del setup para una residencia" loading="lazy" decoding="async"></div>
               <div class="preset-body">
-                <div class="preset-head"><h3>Residencia</h3><span class="preset-total">≈ 300 €</span></div>
+                <div class="preset-head"><h3>Residencia</h3><span class="preset-total">≈ 180 €</span></div>
                 <p class="preset-meta">300 € de presupuesto · hueco de 80 cm</p>
                 <p>Para un cuarto de residencia con hueco justo: mesa de 80 cm, silla con malla y flexo de pinza.</p>
-                <button type="button" class="btn btn-dark-pill preset-load">Cargar en el configurador</button>
+                <a class="btn btn-dark-pill preset-load" href="index.html?presupuesto=300&amp;hueco=80#configurador">Cargar en el configurador</a>
               </div>
             </li>
             <li class="preset" data-name="cuarto-pequeno" data-budget="500" data-gap="100" data-coding="0">
-              <div class="preset-art"><canvas class="preset-plan" width="480" height="400" role="img" aria-label="Vista 3D del setup cuarto pequeño"></canvas></div>
+              <div class="preset-art"><img class="preset-plan" src="img/setups/cuarto-pequeno.webp" width="720" height="600" alt="Vista 3D del setup para un cuarto pequeño" loading="lazy" decoding="async"></div>
               <div class="preset-body">
-                <div class="preset-head"><h3>Cuarto pequeño</h3><span class="preset-total">≈ 500 €</span></div>
+                <div class="preset-head"><h3>Cuarto pequeño</h3><span class="preset-total">≈ 268 €</span></div>
                 <p class="preset-meta">500 € de presupuesto · hueco de 100 cm</p>
                 <p>El equilibrio: mesa de 100 × 50, monitor de 24" y silla con lumbar.</p>
-                <button type="button" class="btn btn-dark-pill preset-load">Cargar en el configurador</button>
+                <a class="btn btn-dark-pill preset-load" href="index.html?presupuesto=500&amp;hueco=100#configurador">Cargar en el configurador</a>
               </div>
             </li>
             <li class="preset" data-name="programar" data-budget="800" data-gap="120" data-coding="1">
-              <div class="preset-art"><canvas class="preset-plan" width="480" height="400" role="img" aria-label="Vista 3D del setup para programar"></canvas></div>
+              <div class="preset-art"><img class="preset-plan" src="img/setups/programar.webp" width="720" height="600" alt="Vista 3D del setup para programar" loading="lazy" decoding="async"></div>
               <div class="preset-body">
-                <div class="preset-head"><h3>Para programar</h3><span class="preset-total">≈ 800 €</span></div>
+                <div class="preset-head"><h3>Para programar</h3><span class="preset-total">≈ 658 €</span></div>
                 <p class="preset-meta">800 € de presupuesto · hueco de 120 cm · programación</p>
-                <p>Monitor con USB-C, teclado mecánico y la mesa elevable para cambiar de postura.</p>
-                <button type="button" class="btn btn-dark-pill preset-load">Cargar en el configurador</button>
+                <p>Monitor con USB-C, teclado mecánico y mesa elevable. Ratón no incluido.</p>
+                <a class="btn btn-dark-pill preset-load" href="index.html?presupuesto=800&amp;hueco=120&amp;programacion=1#configurador">Cargar en el configurador</a>
               </div>
             </li>
             <li class="preset" data-name="compacto-programar" data-budget="300" data-gap="90" data-coding="1">
-              <div class="preset-art"><canvas class="preset-plan" width="480" height="400" role="img" aria-label="Vista 3D del setup programar en poco sitio"></canvas></div>
+              <div class="preset-art"><img class="preset-plan" src="img/setups/compacto-programar.webp" width="720" height="600" alt="Vista 3D del setup compacto para programar" loading="lazy" decoding="async"></div>
               <div class="preset-body">
-                <div class="preset-head"><h3>Programar en poco sitio</h3><span class="preset-total">≈ 300 €</span></div>
+                <div class="preset-head"><h3>Programar en poco sitio</h3><span class="preset-total">≈ 220 €</span></div>
                 <p class="preset-meta">300 € de presupuesto · hueco de 90 cm · programación</p>
-                <p>Teclado mecánico y soporte para el portátil en un hueco de 90 cm.</p>
-                <button type="button" class="btn btn-dark-pill preset-load">Cargar en el configurador</button>
+                <p>Teclado mecánico y soporte para el portátil en un hueco de 90 cm. Ratón y portátil no incluidos.</p>
+                <a class="btn btn-dark-pill preset-load" href="index.html?presupuesto=300&amp;hueco=90&amp;programacion=1#configurador">Cargar en el configurador</a>
               </div>
             </li>
         </ul>
@@ -250,7 +262,7 @@
             <span class="cat-price">desde 82 €</span>
           </a>
           <a class="cat" href="teclados.html">
-            <span class="cat-name"><svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 11h.01M10 11h.01M14 11h.01M18 11h.01M7 14h10"/></svg>Teclado y ratón</span>
+            <span class="cat-name"><svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 11h.01M10 11h.01M14 11h.01M18 11h.01M7 14h10"/></svg>Periféricos</span>
             <span class="cat-desc">Distribución española con ñ. Si programas, un mecánico te durará años.</span>
             <span class="cat-price">desde 10 €</span>
           </a>
@@ -533,8 +545,8 @@
       </div>
     </div>
   </footer>
-  <script src="js/desk3d.js?v=1"></script>
-  <script src="js/main.js?v=21"></script>
-  <script src="js/cookies.js"></script>
+  <script src="js/desk3d.js?v=2"></script>
+  <script src="js/main.js?v=22"></script>
+  <script src="js/cookies.js?v=3"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <meta name="theme-color" content="#F4F5F2">
+  <meta name="theme-color" content="#FAF7F2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Setup de Estudio">
   <meta property="og:locale" content="es_ES">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/styles.css?v=27" rel="stylesheet">
+  <link href="css/styles.css?v=30" rel="stylesheet">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://setupdeestudio.es/"}, {"@type": "ListItem", "position": 2, "name": "Monitores", "item": "https://setupdeestudio.es/monitores.html"}]}
   </script>
@@ -32,12 +32,13 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <header class="site-header">
     <nav class="container d-flex flex-wrap align-items-center justify-content-between py-3" aria-label="Principal">
       <a class="brand" href="index.html"><img class="brand-logo" src="img/logo.svg" alt="setup.de estudio" width="215" height="46"></a>
       <ul class="nav-links list-unstyled d-flex mb-0">
         <li><a href="index.html#configurador">Configurador</a></li>
-        <li><a href="index.html#categorias" aria-current="page">Comparativas</a></li>
+        <li><a href="index.html#categorias" aria-current="location">Comparativas</a></li>
         <li><a href="productos.html">Productos</a></li>
         <li><a href="index.html#guias">Guías</a></li>
         <li><a href="index.html#preguntas">Dudas</a></li>
@@ -45,7 +46,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="page-head">
       <div class="container">
         <div class="row g-5 align-items-end">
@@ -77,6 +78,20 @@
       <div class="row g-5">
       <div class="col-xl-8">
       <div class="prose">
+        <details class="mobile-toc"><summary>Contenido de esta página</summary><nav aria-label="Contenido de la página"><ol class="list-unstyled mb-0">
+            <li><a href="#los-tres-monitores-que-recomendamos">Los tres monitores que recomendamos</a>
+              <ol class="toc-sub list-unstyled">
+                <li><a href="#philips-24e1n1100a-para-empezar">Philips 24E1N1100A</a></li>
+                <li><a href="#aoc-q27g42xne-mas-espacio-por-poco-mas">AOC Q27G42XNE</a></li>
+                <li><a href="#philips-27e1n1600ae-para-programar">Philips 27E1N1600AE</a></li>
+              </ol></li>
+            <li><a href="#que-mirar-antes-de-comprar">Qué mirar antes de comprar</a>
+              <ol class="toc-sub list-unstyled">
+                <li><a href="#24-pulgadas-full-hd-o-27-qhd">24 pulgadas Full HD o 27 QHD</a></li>
+                <li><a href="#que-quepa-en-tu-mesa">Que quepa en tu mesa</a></li>
+                <li><a href="#usb-c-si-usas-portatil">USB-C si usas portátil</a></li>
+              </ol></li>
+            </ol></nav></details>
         <div class="verdict">
           <p><strong>Resumen:</strong> para empezar, el Philips de 24 pulgadas por unos 82 € es difícil de mejorar. Si tu mesa tiene 100 cm o más, un 27 pulgadas QHD como el AOC da mucho más espacio por 140 €. Si programas con portátil, el Philips de 27 con USB-C lo carga y lo conecta con un solo cable.</p>
         </div>
@@ -251,6 +266,6 @@
       </div>
     </div>
   </footer>
-  <script src="js/cookies.js"></script>
+  <script src="js/cookies.js?v=3"></script>
 </body>
 </html>

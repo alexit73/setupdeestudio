@@ -2,7 +2,7 @@
 
 Web de nicho sobre **escritorios de estudio baratos para habitaciones pequeñas**. Incluye un configurador que dibuja tu escritorio a escala según tu presupuesto y el hueco que tienes, y te da la lista de compra.
 
-🔗 **Web publicada:** [setupdeestudio.es](https://setupdeestudio.es)
+**Web publicada:** [setupdeestudio.es](https://setupdeestudio.es)
 
 Proyecto de la asignatura **Diseño de Interfaces Web** del ciclo de Desarrollo de Aplicaciones Web (CPIFP Bajo Aragón, curso 2026-2027).
 
@@ -10,19 +10,20 @@ Proyecto de la asignatura **Diseño de Interfaces Web** del ciclo de Desarrollo 
 
 ## Qué hace
 
-- **Configurador de setup:** eliges presupuesto (300, 500 u 800 €), ancho del hueco (60–160 cm) y si estudias informática. La web:
-  - dibuja el escritorio visto desde arriba, a escala (1 unidad SVG = 1 cm), con mesa, monitor o portátil, teclado, flexo y silla;
+- **Configurador de setup:** eliges presupuesto (300, 500 u 800 €), ancho del hueco (70–160 cm) y si estudias informática. La web:
+  - muestra un escritorio 3D interactivo con WebGL y un plano superior a escala (1 unidad SVG = 1 cm);
   - genera la lista de compra con precios orientativos y el total;
-  - te dice cuánto espacio y dinero te sobra.
-- **Comparativas** por categoría, con enlaces de afiliado de Amazon. Ya publicada: sillas de escritorio.
-- **Guías** para montar y organizar un sitio de estudio (en preparación).
+  - te indica el espacio disponible, el margen o exceso de presupuesto y los accesorios no incluidos; permite cambiar productos, restaurar la selección y compartirla mediante un enlace.
+- **Comparativas** de sillas, escritorios, flexos, monitores, teclados y soportes para portátil, con enlaces de afiliado de Amazon.
+- **Guías** para montar y organizar un sitio de estudio.
+- **Catálogo** de 23 productos con búsqueda de texto, filtros y ordenación combinables.
 
 ## Tecnologías
 
 - HTML5 semántico
 - CSS3 con variables propias, sobre **Bootstrap 5.3**
-- JavaScript sin frameworks: SVG generado en el navegador
-- Tipografía [Geist](https://fonts.google.com/specimen/Geist) (Google Fonts)
+- JavaScript sin frameworks: WebGL nativo, SVG generado en el navegador y filtrado de productos
+- Tipografía Inter alojada localmente (SIL Open Font License)
 - Alojamiento en **Netlify**, con despliegue automático desde este repositorio
 - **Google Analytics 4** y **Google Search Console**
 
@@ -30,28 +31,32 @@ Proyecto de la asignatura **Diseño de Interfaces Web** del ciclo de Desarrollo 
 
 ```
 ├── index.html        Portada con el configurador
-├── sillas.html       Comparativa de sillas de escritorio
+├── productos.html    Catálogo y filtros
+├── sillas.html       Comparativa de sillas de escritorio (y otras categorías/guías)
 ├── legal.html        Aviso legal, privacidad y cookies
 ├── css/
 │   └── styles.css    Estilos propios (tokens de color, tipografía, componentes)
 ├── js/
-│   ├── main.js       Configurador: datos de productos, dibujo del plano y lista de compra
-│   └── cookies.js    Banner de cookies y carga de Google Analytics
+│   ├── main.js       Configurador, estado compartido, plano y lista de compra
+│   ├── desk3d.js     Visor WebGL nativo
+│   ├── productos.js  Búsqueda, filtros y ordenación
+│   └── cookies.js    Banner de cookies y carga de analítica
+├── img/setups/        Miniaturas 3D WebP prerenderizadas
 ├── sitemap.xml
 └── robots.txt
 ```
 
 ## Diseño
 
-- **Concepto:** tu escritorio visto desde arriba, iluminado por el flexo.
-- **Colores:** piedra clara `#F4F5F2`, pizarra `#1C2230`, roble `#D8B48B`, cobalto `#2F5BFF` para los controles y ámbar `#FFB547` solo para la luz del flexo.
-- **Tipografía:** Geist en toda la web.
-- **Accesibilidad:** foco visible con teclado, enlace para saltar al configurador, `aria-live` en la lista de compra, contraste AA y respeto de `prefers-reduced-motion`.
-- **Responsive:** de móvil (390 px) a escritorio.
+- **Concepto:** un escritorio tridimensional, cálido y proporcionado, con plano superior para medir.
+- **Colores:** fondo crema `#FAF7F2`, tinta `#1C1917`, roble `#D8B48B`, verde azulado `#0F766E` y naranja oscuro `#A64908` para acciones.
+- **Tipografía:** Inter en toda la web.
+- **Accesibilidad:** foco visible con teclado, enlace para saltar al contenido, estados anunciados con `aria-live`, controles de teclado y respeto de `prefers-reduced-motion`. El cumplimiento integral de WCAG requiere pruebas adicionales.
+- **Responsive:** adaptación a pantallas estrechas y escritorio; pendiente de comprobar en dispositivos reales.
 
 ## Cookies y analítica
 
-- Google Analytics **solo se carga si el usuario acepta** las cookies. "Rechazar" y "Aceptar" están al mismo nivel.
+- Google Analytics y Microsoft Clarity **solo se cargan si el usuario acepta** las cookies. "Rechazar" y "Aceptar" están al mismo nivel.
 - La elección se guarda en `localStorage` y se puede cambiar desde "Configurar cookies", en el pie de página.
 - Cada clic en un enlace de Amazon se registra como evento `clic_afiliado`, con el nombre del producto y la página.
 
@@ -73,6 +78,16 @@ chair: {
 ```html
 <a href="https://link.amazon/..." rel="sponsored nofollow noopener" target="_blank">Ver precio</a>
 ```
+
+## Prueba local
+
+Desde la carpeta del proyecto:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abrir http://localhost:8000/. Se conserva Bootstrap 5.3.3 por CDN. No se necesita un paso de compilación.
 
 ## Despliegue
 

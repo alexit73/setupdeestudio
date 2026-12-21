@@ -23,8 +23,14 @@
   const splitSum = document.getElementById('splitSum');
   const shareBtn = document.getElementById('shareBtn');
   const shareMsg = document.getElementById('shareMsg');
+  const resetChoices = document.getElementById('resetChoices');
+  const budgetStatus = document.getElementById('budgetStatus');
+  const setupStatus = document.getElementById('setupStatus');
+  const excludedNote = document.getElementById('excludedNote');
   const listJump = document.getElementById('listJump');
   const listJumpTotal = document.getElementById('listJumpTotal');
+
+  if (!form || !planSvg || !list) return;
 
   const VB_W = 180;          // ancho del viewBox (cm)
   const WALL_Y = 24;         // posición de la pared
@@ -57,7 +63,7 @@
       lamp: { name: 'Flexo SKYLEO con pinza', detail: 'Se sujeta al borde: no ocupa mesa.', price: [22, 22], url: 'https://link.amazon/B005pKuhE' },
       screen: { type: 'stand', name: 'Soporte para portátil Babacom', detail: 'Aluminio, 5 alturas: pantalla a la altura de los ojos.', price: [13, 13], url: 'https://link.amazon/B082WhQLB' },
       input: { name: 'Teclado y ratón Logitech MK270', detail: 'Inalámbricos, en español con ñ.', price: [20, 20], url: 'https://link.amazon/B03tKNviC' },
-      inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
+      inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ. Solo teclado; ratón no incluido.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
       extras: [
         { name: 'Hub USB Acer de 4 puertos', detail: 'Más USB para teclado, ratón y pendrive.', price: [12, 12], url: 'https://link.amazon/B04QYQU0J' },
         { name: 'Regleta ROOTOMA con USB-C', detail: '3 enchufes y 4 USB en 1,5 m.', price: [16, 16], url: 'https://link.amazon/B08jMt8Hp' }
@@ -68,7 +74,7 @@
       lamp: { name: 'Flexo Lendoo LED', detail: '5 tonos de luz y USB para cargar el móvil.', price: [26, 26], url: 'https://link.amazon/B05n8AG7w' },
       screen: { type: 'monitor', size: 54, name: 'Monitor Philips 24" Full HD', detail: 'IPS a 120 Hz: el tamaño justo para una mesa pequeña.', price: [82, 82], url: 'https://link.amazon/B0d4TQGg9' },
       input: { name: 'Teclado y ratón Logitech MK270', detail: 'Inalámbricos, en español con ñ.', price: [20, 20], url: 'https://link.amazon/B03tKNviC' },
-      inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
+      inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ. Solo teclado; ratón no incluido.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
       extras: [
         { name: 'Regleta JSVER de 8 enchufes', detail: '8 enchufes y 4 USB, con protección.', price: [22, 22], url: 'https://link.amazon/B03WPQnFL' },
         { name: 'Canaleta Amazon Basics', detail: 'Esconde los cables por la pared, sin taladrar.', price: [8, 8], url: 'https://link.amazon/B09RM5wfq' }
@@ -80,7 +86,7 @@
       screen: { type: 'monitor', size: 61, name: 'Monitor AOC 27" QHD', detail: 'Dos documentos lado a lado sin forzar la vista.', price: [140, 140], url: 'https://link.amazon/B05O4Hkt2' },
       screenCoding: { type: 'monitor', size: 61, name: 'Monitor Philips 27" QHD con USB-C', detail: 'Un solo cable: imagen y carga del portátil.', price: [167, 167], url: 'https://link.amazon/B04eME3tW' },
       input: { name: 'Teclado y ratón Logitech MK540', detail: 'Más cómodos, batería de hasta 3 años.', price: [35, 35], url: 'https://link.amazon/B07mrj0Au' },
-      inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
+      inputCoding: { name: 'Teclado mecánico Redragon K668', detail: 'Interruptores rojos, en español con ñ. Solo teclado; ratón no incluido.', price: [60, 60], url: 'https://link.amazon/B053h7Ykz' },
       extras: [
         { name: 'Brazo para monitor Amazon Basics', detail: 'Hasta 32 pulgadas: libera el fondo de la mesa.', price: [25, 25], url: 'https://link.amazon/B0752dwCr' },
         { name: 'Regleta JSVER de 8 enchufes', detail: '8 enchufes y 4 USB, con protección.', price: [22, 22], url: 'https://link.amazon/B03WPQnFL' }
@@ -112,7 +118,7 @@
     return n;
   }
   const mid = ([a, b]) => (a + b) / 2;
-  const euros = (n) => Math.round(n / 5) * 5;
+  const euros = (n) => Math.round(n);
 
   // ---------- Dibujo del plano ----------
   function defs() {
@@ -197,7 +203,9 @@
       const mw = screen.size;
       const g = el('g', { filter: 'url(#soft)' });
       g.append(
-        el('rect', { x: cx - 8, y: dy + 4, width: 16, height: 8, rx: 2, class: 'p-device' }),
+        kit.extras?.some(it => it.name.startsWith('Brazo para monitor'))
+          ? el('path', { d: `M ${cx-17} ${dy+1} L ${cx-8} ${dy+5} L ${cx} ${dy+4}`, stroke: '#3A4152', 'stroke-width': 2.2, fill: 'none', 'stroke-linecap':'round' })
+          : el('rect', { x: cx - 8, y: dy + 4, width: 16, height: 8, rx: 2, class: 'p-device' }),
         el('rect', { x: cx - mw / 2, y: dy + 2.5, width: mw, height: 3, rx: 1.2, class: 'p-device' })
       );
       svg.append(g);
@@ -227,11 +235,11 @@
 
     // Teclado y ratón
     const kw = (kit.mech ?? isCoding) ? 30 : 38;
-    const ky = dy + desk.d - 15;
+    const ky = dy + desk.d - 13;
     svg.append(
-      keyboard(cx - kw / 2 - 4, ky, kw, 11),
-      el('ellipse', { cx: cx + kw / 2 + 4, cy: ky + 5.5, rx: 3, ry: 4.6, class: 'p-device-light', filter: 'url(#soft)' })
+      keyboard(cx - kw / 2 - (kit.mouseIncluded === false ? 0 : 4), ky, kw, 11)
     );
+    if (kit.mouseIncluded !== false) svg.append(el('ellipse', { cx: cx + kw / 2 + 4, cy: ky + 5.5, rx: 3, ry: 4.6, class: 'p-device-light', filter: 'url(#soft)' }));
 
     // Silla
     const sy = dy + desk.d - 4;
@@ -254,15 +262,18 @@
       tag(dx + 1, dy + desk.d + 6.5, `${desk.w} cm`, 'start')
     );
 
-    svg.setAttribute('viewBox', `0 0 ${VB_W} ${dy + gapH + 2}`);
+    svg.setAttribute('viewBox', `0 0 ${Math.max(VB_W,fx+24)} ${dy + gapH + 2}`);
   }
 
   // ---------- Lista de compra ----------
+  let previousListKey = '';
   function renderList(items, cats = []) {
+    const key = JSON.stringify(items);
+    const total = euros(items.reduce((sum, item) => sum + mid(item.price), 0));
+    if (key === previousListKey) return total;
+    previousListKey = key;
     list.replaceChildren();
-    let total = 0;
     items.forEach((it, i) => {
-      total += mid(it.price);
       const li = document.createElement('li');
       li.innerHTML = `
         <span class="item-name"></span>
@@ -273,6 +284,7 @@
       li.querySelector('.item-price').textContent = it.price[0] === it.price[1] ? `≈ ${it.price[0]} €` : `${it.price[0]}–${it.price[1]} €`;
       li.querySelector('.item-detail').textContent = it.detail;
       li.querySelector('.item-link').href = it.url || '#';
+      li.querySelector('.item-link').setAttribute('aria-label', 'Ver ' + it.name + ' en Amazon (nueva pestaña)');
       const cat = cats[i];
       if (cat) {
         const b = document.createElement('button');
@@ -285,8 +297,8 @@
       }
       list.append(li);
     });
-    totalEl.textContent = euros(total);
-    return euros(total);
+    totalEl.textContent = total;
+    return total;
   }
 
   // ---------- Reparto del presupuesto ----------
@@ -294,12 +306,16 @@
     { key: 'mesa', label: 'Mesa' },
     { key: 'silla', label: 'Silla' },
     { key: 'pantalla', label: 'Pantalla' },
-    { key: 'teclado', label: 'Teclado y ratón' },
+    { key: 'teclado', label: 'Periféricos' },
     { key: 'luz', label: 'Flexo' },
     { key: 'extras', label: 'Cables y enchufes' }
   ];
+  let previousSplitKey = '';
   function renderSplit(parts, budget, spent) {
     if (!splitBar) return;
+    const key = JSON.stringify([parts, budget, spent]);
+    if (key === previousSplitKey) return;
+    previousSplitKey = key;
     const scale = Math.max(budget, spent);
     const rows = [...parts];
     if (budget > spent) rows.push({ key: 'margen', label: 'Te sobra', value: budget - spent });
@@ -318,6 +334,7 @@
       li.querySelector('.split-val').textContent = `${p.value} €`;
       return li;
     }));
+    splitSum.dataset.state = spent > budget ? 'over' : 'ok';
     splitSum.textContent = spent <= budget ? `≈ ${spent} de ${budget} €` : `≈ ${spent} €, ${spent - budget} € por encima`;
   }
 
@@ -326,15 +343,26 @@
     const q = new URLSearchParams(location.search);
     const b = q.get('presupuesto');
     const h = Number(q.get('hueco'));
-    if (b && document.getElementById(`b${b}`)) document.getElementById(`b${b}`).checked = true;
+    if (['300','500','800'].includes(b)) document.getElementById(`b${b}`).checked = true;
     if (h >= Number(space.min) && h <= Number(space.max)) space.value = String(Math.round(h / 5) * 5);
     if (q.get('programacion') === '1') coding.checked = true;
+    for (const [cat, items] of Object.entries(ALT)) {
+      const val = q.get(cat);
+      if (val !== null && /^\d+$/.test(val) && items[Number(val)]) overrides[cat] = items[Number(val)];
+    }
   }
   function shareUrl() {
     const budget = form.querySelector('input[name="budget"]:checked').value;
     const q = new URLSearchParams({ presupuesto: budget, hueco: space.value });
     if (coding.checked) q.set('programacion', '1');
-    return `${location.origin}${location.pathname}?${q}#configurador`;
+    for (const [cat, item] of Object.entries(overrides)) {
+      const i = ALT[cat].findIndex(x => x.name === item.name);
+      if (i >= 0) q.set(cat, String(i));
+    }
+    const url = new URL(location.href);
+    url.search = q.toString();
+    url.hash = 'configurador';
+    return url.href;
   }
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {
@@ -343,9 +371,18 @@
         await navigator.clipboard.writeText(url);
         shareMsg.textContent = 'Enlace copiado. Pégalo donde quieras.';
       } catch {
-        shareMsg.textContent = url;
+        shareMsg.replaceChildren();
+        const field = document.createElement('input');
+        field.className = 'share-url';
+        field.type = 'text';
+        field.readOnly = true;
+        field.value = url;
+        field.setAttribute('aria-label', 'Enlace de tu configuración');
+        shareMsg.append('Copia este enlace: ', field);
+        field.focus();
+        field.select();
       }
-      if (window.gtag) window.gtag('event', 'compartir_setup', { pagina: location.pathname });
+      track('compartir_setup', { pagina: location.pathname });
     });
   }
 
@@ -357,6 +394,7 @@
     if (next.name === current.name) next = opts[(i + 2) % opts.length];
     overrides[cat] = next;
     update();
+    if (setupStatus) setupStatus.textContent = `${CAT_LABEL[cat]}: ${next.name}. Total estimado: ${totalEl.textContent} €.`;
     track('cambiar_producto', { categoria: CAT_LABEL[cat], producto: next.name });
     const btn = [...list.querySelectorAll('.item-swap')].find((b) => b.getAttribute('aria-label').includes(CAT_LABEL[cat]));
     if (btn) btn.focus();
@@ -378,25 +416,41 @@
       input: overrides.input || (isCoding ? kit.inputCoding : kit.input),
       lamp: overrides.lamp || kit.lamp
     };
-    const items = [desk, chosen.chair, chosen.screen, chosen.input, chosen.lamp, ...kit.extras];
+    const selectedExtras = kit.extras.filter(it => chosen.screen.type === 'monitor' || !it.name.startsWith('Brazo para monitor'));
+    const items = [desk, chosen.chair, chosen.screen, chosen.input, chosen.lamp, ...selectedExtras];
     const cats = [null, 'chair', 'screen', 'input', 'lamp'];
 
-    const planKit = { ...kit, ...chosen, screenCoding: null, mech: isMech(chosen.input) };
+    const planKit = { ...kit, ...chosen, extras: selectedExtras, screenCoding: null, mech: isMech(chosen.input), mouseIncluded: !isMech(chosen.input) };
     currentScene = { gap, desk, kit: planKit, coding: isCoding };
     if (view === 'plano') drawPlan(gap, desk, planKit, isCoding);
     else viewer?.update(currentScene);
     const total = renderList(items, cats);
     if (listJumpTotal) listJumpTotal.textContent = `≈ ${total} €`;
 
-    const extras = kit.extras.reduce((a, it) => a + mid(it.price), 0);
+    const extras = selectedExtras.reduce((a, it) => a + mid(it.price), 0);
     const values = [mid(items[0].price), mid(items[1].price), mid(items[2].price), mid(items[3].price), mid(items[4].price), extras];
     renderSplit(GROUPS.map((g, i) => ({ ...g, value: Math.round(values[i]) })), budget, total);
     if (shareMsg) shareMsg.textContent = '';
+    if (resetChoices) resetChoices.hidden = !Object.keys(overrides).length;
+    if (budgetStatus) {
+      budgetStatus.dataset.state = total > budget ? 'over' : 'ok';
+      budgetStatus.textContent = total > budget ? `${total - budget} € por encima del presupuesto` : `${budget - total} € de margen`;
+      
+    }
+
+    if (excludedNote) {
+      const notIncluded = [];
+      if (chosen.screen.type === 'stand') notIncluded.push('portátil');
+      if (isMech(chosen.input)) notIncluded.push('ratón');
+      excludedNote.hidden = !notIncluded.length;
+      excludedNote.textContent = notIncluded.length ? 'No incluido en el precio: ' + notIncluded.join(' y ') + '.' : '';
+    }
 
     const spare = gap - desk.w;
     const fit = spare === 0 ? 'encaja justo' : spare > 0 ? `te sobran ${spare} cm` : `no cabe: le faltan ${-spare} cm`;
     const money = total <= budget ? `y te quedan unos ${budget - total} € de margen` : `y te pasas unos ${total - budget} €`;
-    caption.textContent = `Mesa de ${desk.w} × ${desk.d} cm en un hueco de ${gap} cm: ${fit}, ${money}.`;
+    caption.textContent = `Mesa de ${desk.w} × ${desk.d} cm en un hueco de ${gap} cm: ${fit}.`;
+    if (setupStatus) setupStatus.textContent = `Total estimado: ${total} €. ${money}.`;
 
   }
 
@@ -409,19 +463,16 @@
   }
 
   function drawPresets() {
-    const previews = [];
     document.querySelectorAll('.preset').forEach((card, i) => {
       const budget = Number(card.dataset.budget);
       const gap = Number(card.dataset.gap);
       const isCoding = card.dataset.coding === '1';
-      const target = card.querySelector('.preset-plan');
-      const k = kits[budget];
-      const presetKit = { ...k, screen: (isCoding && k.screenCoding) || k.screen, mech: isCoding };
-      if (target) previews.push({ canvas: target, data: { gap, desk: deskFor(gap,budget), kit: presetKit, coding: isCoding } });
       const total = euros(itemsFor(budget, gap, isCoding).reduce((a, it) => a + mid(it.price), 0));
       card.querySelector('.preset-total').textContent = `≈ ${total} €`;
 
-      card.querySelector('.preset-load').addEventListener('click', () => {
+      card.querySelector('.preset-load').addEventListener('click', (e) => {
+        if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button > 0) return;
+        e.preventDefault();
         document.getElementById(`b${budget}`).checked = true;
         space.value = String(gap);
         coding.checked = isCoding;
@@ -432,50 +483,46 @@
       });
     });
 
-    // Las miniaturas se generan cuando la sección se acerca al área visible.
-    function renderPreviews() {
-      try { if (window.Desk3D && window.Desk3D.thumbnails(previews)) return; } catch { /* usar plano */ }
-      // Sin WebGL: se conserva el plano superior que ya conoce el configurador.
-      previews.forEach(({canvas,data},i) => {
-        const target = el('svg', { class: 'preset-plan', role:'img', 'aria-label':'Plano del setup' });
-        canvas.replaceWith(target);
-        drawPlan(data.gap,data.desk,data.kit,data.coding,target);
-        // Evita colisiones entre los identificadores SVG de varios planos.
-        const suffix = '-preset-' + i;
-        target.querySelectorAll('[id]').forEach(n => {
-          const id=n.id; n.id+=suffix;
-          target.querySelectorAll('*').forEach(e => [...e.attributes].forEach(a => {
-            if (a.value.includes('url(#'+id+')')) e.setAttribute(a.name,a.value.replace('url(#'+id+')','url(#'+id+suffix+')'));
-          }));
-        });
-      });
-    }
-    const section = document.getElementById('setups');
-    if (section && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(([entry]) => {
-        if(entry.isIntersecting) { observer.disconnect(); renderPreviews(); }
-      }, { rootMargin:'250px' });
-      observer.observe(section);
-    } else renderPreviews();
-
     // Flechas: desplazan una tarjeta
     const track = document.getElementById('presetTrack');
     if (!track) return;
-    const step = () => track.querySelector('.preset').getBoundingClientRect().width + 24;
+    const step = () => track.querySelector('.preset').getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || '0');
+    const behavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     const prev = document.getElementById('presetPrev');
     const next = document.getElementById('presetNext');
     const sync = () => {
       prev.disabled = track.scrollLeft < 4;
       next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
     };
-    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: behavior() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: behavior() }));
     track.addEventListener('scroll', sync, { passive: true });
     addEventListener('resize', sync);
     sync();
   }
 
-  form.addEventListener('input', () => { overrides = {}; update(); });
+  let updateFrame = 0;
+  function refresh() {
+    if (updateFrame) cancelAnimationFrame(updateFrame);
+    updateFrame = 0;
+    update();
+  }
+  form.addEventListener('input', (e) => {
+    if (e.target !== space) {
+      overrides = {};
+      refresh();
+    } else {
+      spaceOut.textContent = `${space.value} cm`;
+      if (!updateFrame) updateFrame = requestAnimationFrame(refresh);
+    }
+  });
+  form.addEventListener('submit', e => e.preventDefault());
+  resetChoices?.addEventListener('click', () => {
+    overrides = {};
+    refresh();
+    shareBtn?.focus();
+    if (setupStatus) setupStatus.textContent = 'Se han restaurado las recomendaciones.';
+  });
 
   // Medición: qué controles usa la gente (al soltar, no en cada paso del deslizador)
   form.addEventListener('change', (e) => {
@@ -542,6 +589,8 @@
   });
 
   readUrl();
+  if (shareBtn) shareBtn.hidden = false;
+  viewToggle?.removeAttribute('hidden');
   if(!viewer)unavailable();
   showView(view);
   update();

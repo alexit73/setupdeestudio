@@ -189,8 +189,17 @@
     }
     if(kit.screen.type==='monitor'){
       const mw=kit.screen.size,mh=mw*.57,zm=9;
-      m.rounded(0,H+.7,zm+3,23,1.4,15,3,black);
-      m.box(0,H+8,zm,4,15,3.5,black);
+      if (kit.extras?.some(it => it.name.startsWith('Brazo para monitor'))) {
+        m.rounded(-18,H-.6,2.2,7,5,5,1.1,black);
+        const a=[-18,H+17,3], b=[-11,H+26,6], c=[0,H+13+mh*.5,zm-2];
+        m.rod([-18,H,3],a,1.5,black);
+        m.rod(a,b,1.5,frame); m.rod(b,c,1.5,frame);
+        for(const v of [a,b,c])m.oval(...v,2,2,2,black,10,5);
+        m.box(0,c[1],zm-1,8,7,1.5,black);
+      } else {
+        m.rounded(0,H+.7,zm+3,23,1.4,15,3,black);
+        m.box(0,H+8,zm,4,15,3.5,black);
+      }
       display(0,H+13+mh/2,zm,mw,mh,black);
     }else{
       const z=5;
@@ -204,7 +213,7 @@
       display(0,H+20,z,32,19,'#AEBAB9');
     }
     // Periféricos, teclado y ratón; teclas agrupadas en una sola malla.
-    const kw=kit.mech?36:43, kx=-5, kz=D-7.5, keys=kit.mech?'#68787A':'#D9DFDA';
+    const kw=kit.mech?36:43, kx=kit.mouseIncluded===false?0:-5, kz=D-7.5, keys=kit.mech?'#68787A':'#D9DFDA';
     m.rounded(kx,H+.85,kz,kw,1.7,12,1.6,kit.mech?black:'#BFCAC5');
     for(let row=0;row<5;row++){
       const cols=15, step=(kw-2)/cols;
@@ -215,9 +224,11 @@
     }
     m.box(kx-kw/2+1+(kw-2)/15*7,H+1.94,kz+3.48,(kw-2)/15*6-.25,.48,1.72,keys);
     const mx=kx+kw/2+8;
+    if(kit.mouseIncluded!==false){
     m.rounded(mx,H+.18,kz,11,.36,16,2,'#75918C');
     m.oval(mx,H+1.2,kz,3.2,2.1,5,kit.mech?black:'#D9DFDA');
     m.box(mx,H+3.18,kz-1.3,.5,.18,2.1,black);
+    }
     // Libros, maceta y taza proporcionados al espacio libre.
     if(W>=100){
       const bx=-W/2+10;
@@ -337,9 +348,11 @@
       const dpr=Math.min(window.devicePixelRatio||1,1.5,960/Math.max(rect.width,rect.height));
       const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-      if(pending){scene=build(pending);pending=null;dirty=true;}
-      if(dirty&&scene){r.upload(scene);dirty=false;}
-      r.draw(cam);
+      try{
+        if(pending){scene=build(pending);pending=null;dirty=true;}
+        if(dirty&&scene){r.upload(scene);dirty=false;}
+        r.draw(cam);
+      }catch(e){lost=true;onFailure?.();}
     }
     try{r=renderer(canvas);}catch(e){return null;}
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0;onFailure?.();});
@@ -348,7 +361,7 @@
     const change=(da,de,dz=1)=>{cam.az=(cam.az+da)%TAU;cam.el=clamp(cam.el+de,.12,1.39);cam.zoom=clamp(cam.zoom*dz,.56,1.8);schedule();};
     const pointers=new Map();
     const dist=()=>{const [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y);};
-    canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.classList.add('is-dragging');});
+    canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;canvas.focus({preventScroll:true});try{canvas.setPointerCapture(e.pointerId);}catch{/* puntero cancelado */}pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.classList.add('is-dragging');});
     canvas.addEventListener('pointermove',e=>{
       const old=pointers.get(e.pointerId);if(!old)return;
       const before=pointers.size===2?dist():0;
@@ -359,7 +372,7 @@
     const up=e=>{pointers.delete(e.pointerId);if(!pointers.size)canvas.classList.remove('is-dragging');};
     for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,up);
     // La rueda solo amplía si el usuario ha enfocado el visor: evita atrapar el scroll de la página.
-    canvas.addEventListener('wheel',e=>{if(document.activeElement!==canvas&&!e.ctrlKey)return;e.preventDefault();change(0,0,Math.exp(clamp(e.deltaY,-150,150)*.002));},{passive:false});
+    canvas.addEventListener('wheel',e=>{if(e.ctrlKey||document.activeElement!==canvas)return;e.preventDefault();change(0,0,Math.exp(clamp(e.deltaY,-150,150)*.002));},{passive:false});
     const reset=()=>{cam=defaultCamera();schedule();};
     canvas.addEventListener('keydown',e=>{
       const acts={ArrowLeft:()=>change(-.17,0),ArrowRight:()=>change(.17,0),ArrowUp:()=>change(0,.13),ArrowDown:()=>change(0,-.13),'+':()=>change(0,0,.86),'=':()=>change(0,0,.86),'-':()=>change(0,0,1.16),Home:reset};
@@ -367,24 +380,10 @@
     });
     controls?.addEventListener('click',e=>{
       const b=e.target.closest('button[data-camera]');if(!b)return;
-      ({left:()=>change(-.25,0),right:()=>change(.25,0),in:()=>change(0,0,.85),out:()=>change(0,0,1.18),reset})[b.dataset.camera]?.();
+      ({left:()=>change(-.25,0),right:()=>change(.25,0),up:()=>change(0,.15),down:()=>change(0,-.15),in:()=>change(0,0,.85),out:()=>change(0,0,1.18),reset})[b.dataset.camera]?.();
     });
     return { update(data){const key=JSON.stringify(data);if(key!==lastKey){lastKey=key;pending=data;}schedule();},show(v){visible=v;if(v)schedule();else if(raf){cancelAnimationFrame(raf);raf=0;}},ready(){return !lost;} };
   }
 
-  // Miniaturas en 3D: se reutiliza el mismo contexto y se copia cada fotograma
-  // a un canvas 2D. No quedan cuatro contextos WebGL activos ni animaciones.
-  function thumbnails(cards){
-    if(!cards.length)return false;
-    const temp=document.createElement('canvas');temp.width=480;temp.height=400;
-    let r;try{r=renderer(temp);}catch(e){return false;}
-    try{
-      for(const {canvas,data} of cards){
-        const ctx=canvas.getContext('2d');canvas.width=480;canvas.height=400;
-        r.upload(build(data));r.draw(defaultCamera());ctx.drawImage(temp,0,0);
-      }
-      return true;
-    }finally{r.dispose();}
-  }
-  window.Desk3D={create,thumbnails};
+  window.Desk3D={create};
 })();
